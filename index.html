@@ -372,7 +372,7 @@ async function poster(withQr){
  await Promise.all(['800 90px "Baloo 2"','700 40px "Baloo 2"','600 26px "Be Vietnam Pro"','500 30px "Be Vietnam Pro"'].map(f=>document.fonts.load(f,'Quỹ đội ờ ậ ễ'))).catch(()=>{});
  const T='"Baloo 2","Be Vietnam Pro",sans-serif',B='"Be Vietnam Pro",system-ui,sans-serif',W=1080,n=Math.max(no.length,ok.length,1),cw=456,D='#2b0b10';
  let z=150,cols,rows,rh;for(;;z-=4){const lab=z<112?38:70;cols=Math.floor((cw+10)/(z+10));rows=Math.ceil(n/cols);rh=z*1.14-8+lab+(no.some(u=>amtOf(u,M))?26:0)+12;if(rows*rh<=760||z<=84)break}
- const top=314,ch=Math.max(500,96+rows*rh+34),im=withQr&&qr?await pic(qr).catch(()=>null):null,bot=im?330:90,H=Math.round(top+ch+bot);
+ const top=314,ch=Math.max(500,96+rows*rh+34),im=withQr&&qr?await pic(qr).catch(()=>null):null,bot=im?500:90,H=Math.round(top+ch+bot);
  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const txt=(t,a,b,f,col,al='left',max)=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.textBaseline='alphabetic';if(max){let k=+f.match(/(\d+)px/)[1];while(x.measureText(t).width>max&&k>18){k-=2;x.font=f.replace(/\d+px/,k+'px')}}x.fillText(t,a,b)};
  const box=(a,b,w,h,rad,col)=>{x.fillStyle=col;x.beginPath();x.roundRect(a,b,w,h,rad);x.fill()};
@@ -397,8 +397,8 @@ async function poster(withQr){
    if(!good&&amtOf(u,M))txt('thiếu '+vnd(left(u,M)),mx,ly+ls.length*(fs+4)+34,'600 20px '+B,'#fff','center',mxw)}};
  await side(no,cx+26,'Chưa đóng');await side(ok,cx+w/2+30,'Đã đóng');
  const url=location.host+location.pathname.replace(/index\.html$/,'');
- if(im){const y=top+ch+34;box(36,y,1008,262,22,'#fff');const k=Math.min(238/im.height,380/im.width),iw=im.width*k,ih=im.height*k;x.imageSmoothingQuality='high';x.drawImage(im,50,y+131-ih/2,iw,ih);const tx=50+Math.max(iw,200)+34,mx=1020-tx;
-  txt('Quét để đóng quỹ',tx,y+62,'700 40px '+T,D,'left',mx);txt(vnd(fee(M)),tx,y+128,'800 62px '+T,D,'left',mx);if(cfg.bank)txt(cfg.bank,tx,y+174,'600 25px '+B,D,'left',mx);if(API)txt(url,tx,y+222,'500 23px '+B,'#74484c','left',mx)}
+ if(im){const y=top+ch+34;box(36,y,1008,432,22,'#fff');const k=Math.min(408/im.height,470/im.width),iw=im.width*k,ih=im.height*k;x.imageSmoothingQuality='high';x.drawImage(im,50,y+216-ih/2,iw,ih);const tx=50+Math.max(iw,200)+34,mx=1020-tx;
+  txt('Quét để đóng quỹ',tx,y+120,'700 46px '+T,D,'left',mx);txt(vnd(fee(M)),tx,y+204,'800 76px '+T,D,'left',mx);if(cfg.bank)txt(cfg.bank,tx,y+262,'600 27px '+B,D,'left',mx);if(API)txt(url,tx,y+330,'500 24px '+B,'#74484c','left',mx)}
  else if(API)txt(url,540,top+ch+60,'600 27px '+B,D,'center',1000);
  return c}
 let shot=null,shotUrl='',shotN=0;
