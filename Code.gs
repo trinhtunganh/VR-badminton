@@ -9,7 +9,7 @@
  * @OnlyCurrentDoc
  */
 var DAY = 864e5, FAIL_MAX = 20, FAIL_SECONDS = 600, CACHE_SECONDS = 21600, CHUNK = 30000, IMG_MAX = 300000;
-var ID = { cfg: /^main$/, mem: /^[a-z0-9]{4,40}$/, pay: /^\d{4}-\d{2}_[a-z0-9]{4,40}$/, qr: /^main$/ };
+var ID = { cfg: /^main$/, mem: /^[a-z0-9]{4,40}$/, pay: /^\d{4}-\d{2}_[a-z0-9]{4,40}$/, led: /^[a-z0-9]{4,40}$/, qr: /^main$/ };
 var IMG = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
 var HEAD = ['Loại', 'Mã', 'Dữ liệu (không sửa tay)', 'Ghi chú'];
 
@@ -56,13 +56,14 @@ function ver_() { var c = CacheService.getScriptCache(), v = c.get('ver'); if (v
 function state_() {
   var v = ver_(), hit = cget_('st' + v);
   if (hit) return JSON.parse(hit);
-  var s = { ok: true, ver: v, cfg: null, mem: [], pay: {}, qrv: prop_('QRV') };
+  var s = { ok: true, ver: v, cfg: null, mem: [], pay: {}, led: {}, qrv: prop_('QRV') };
   rows_(sheet_('DuLieu', HEAD), 3).forEach(function (r) {
     if (!r[0]) return;
     var d = JSON.parse(r[2]);
     if (r[0] === 'cfg') s.cfg = d;
     else if (r[0] === 'mem') { d.id = String(r[1]); s.mem.push(d); }
     else if (r[0] === 'pay') s.pay[r[1]] = d;
+    else if (r[0] === 'led') s.led[r[1]] = d;
   });
   if (ver_() === v) cput_('st' + v, JSON.stringify(s));
   return s;
@@ -117,7 +118,7 @@ function write_(ops) {
         all.forEach(function (r) { if (r[0] === 'mem') name[r[1]] = JSON.parse(r[2]).name; });
         all.forEach(function (r) {
           var d = JSON.parse(r[2]);
-          r[3] = r[0] === 'mem' ? 'Thành viên: ' + d.name : r[0] === 'pay' ? 'Đóng quỹ ' + d.m + ': ' + (name[d.mid] || '?') + ', ' + d.amt + 'đ' : 'Cài đặt quỹ';
+          r[3] = r[0] === 'mem' ? 'Thành viên: ' + d.name : r[0] === 'pay' ? 'Đóng quỹ ' + d.m + ': ' + (name[d.mid] || '?') + ', ' + d.amt + 'đ' : r[0] === 'led' ? { guest: 'Vãng lai ', 'in': 'Thu khác ', out: 'Chi ' }[d.t] + d.d + ': ' + d.name + ', ' + d.amt + 'đ' + (d.t === 'guest' && !d.paid ? ' (chưa trả)' : '') : 'Cài đặt quỹ';
         });
         save_(s, all, 4);
       }
