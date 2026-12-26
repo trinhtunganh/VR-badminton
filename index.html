@@ -51,7 +51,7 @@ button.go{background:var(--sun);color:var(--dark)}
 @keyframes hop{0%,60%,100%{transform:none}75%{transform:translateY(-7px)}90%{transform:scaleY(.96)}}
 .pl span{background:#fff;border-radius:9px;padding:3px 8px;font-size:13px;line-height:1.2;font-weight:600;max-width:100%;overflow-wrap:anywhere;margin-top:-6px;position:relative}
 .pl.ok span{background:var(--sun)}
-.pl b{font-weight:inherit}.nk,#court.tiny .fu{display:none}#court.tiny .nk{display:inline}#court.tiny .pl span{padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}#court.tiny .set{gap:8px 4px}#bench{--s:72px}
+.pl b{font-weight:inherit}.nk,#court.tiny .fu{display:none}#court.tiny .nk{display:inline}#court.tiny .pl span{padding:2px 4px;max-width:calc(100% + 4px);overflow-wrap:normal;text-align:center;line-height:1.1}#court.tiny .set{gap:8px 4px}#bench{--s:72px}
 .pl small{font-size:13px;color:#fff;font-weight:600;line-height:1.3}
 #msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;background:var(--court);border-radius:10px;gap:10px;z-index:2}
 #msg .big{font-size:28px;font-weight:700}#msg p{margin:0 auto;max-width:44ch}
@@ -206,12 +206,12 @@ let headcount=0;
 /* tên gọi khi sân đông: chữ cuối; trùng thì thêm chữ cái đầu của chữ trước, vẫn trùng thì giữ hai chữ cuối */
 function nick(l){
  const last=n=>{const w=n.split(/\s+/);return w.length>1&&/^(\d+|.)$/u.test(w.at(-1))?w.slice(-2).join(' '):w.at(-1)};
- const mid=n=>{const w=n.split(/\s+/),z=last(n),q=w[w.length-1-z.split(' ').length];return q?q[0]+'. '+z:z},two=n=>n.split(/\s+/).slice(-2).join(' ');
+ const mid=n=>{const w=n.split(/\s+/),z=last(n),q=w[w.length-1-z.split(' ').length];return q?q[0]+'.'+z:z},two=n=>n.split(/\s+/).slice(-2).join(' ');
  const r={};let rest=l;for(const f of[last,mid,two]){const c={};rest.forEach(u=>{const k=f(u.name);c[k]=(c[k]||0)+1});rest=rest.filter(u=>{const k=f(u.name);r[u.id]=k;return c[k]>1})}
  return r}
 function fit(){
  const W=$('no').clientWidth;if(!W||!headcount)return;const phone=innerWidth<=640,H=phone?320:400;
- let s=phone?96:116;const min=phone?46:50;
+ let s=phone?96:116;const min=phone?56:58;
  for(;s>min;s-=2){const tiny=s<64,gx=tiny?4:phone?2:6,gy=tiny?8:phone?10:12,cols=Math.floor((W+gx)/(s+gx)),rows=Math.ceil(headcount/cols);if(rows*(s*.98+(tiny?14:32)+gy)-gy<=H)break}
  $('court').style.setProperty('--s',s+'px');$('court').classList.toggle('tiny',s<64);
 }
