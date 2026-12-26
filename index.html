@@ -51,7 +51,7 @@ button.go{background:var(--sun);color:var(--dark)}
 @keyframes hop{0%,60%,100%{transform:none}75%{transform:translateY(-7px)}90%{transform:scaleY(.96)}}
 .pl span{background:#fff;border-radius:9px;padding:3px 8px;font-size:13px;line-height:1.2;font-weight:600;max-width:100%;overflow-wrap:anywhere;margin-top:-6px;position:relative}
 .pl.ok span{background:var(--sun)}
-.pl b{font-weight:inherit}.nk,#court.tiny .fu{display:none}#court.tiny .nk{display:inline}#court.tiny .pl span{padding:2px 4px;max-width:calc(100% + 4px);overflow-wrap:normal;text-align:center;line-height:1.1}#court.tiny .set{gap:8px 4px}#shimg{display:block;width:100%;max-height:36vh;object-fit:contain;border-radius:12px;background:var(--line);min-height:200px;margin-top:10px}
+.pl b{font-weight:inherit}.nk,#court.tiny .fu{display:none}#court.tiny .nk{display:inline}#court.tiny .pl span{padding:2px 4px;max-width:calc(100% + 4px);overflow-wrap:normal;text-align:center;line-height:1.1}#court.tiny .set{gap:8px 4px}#shimg{display:block;width:100%;max-height:48vh;object-fit:contain;border-radius:12px;background:var(--line);min-height:200px;margin-top:10px}
 #bench{--s:72px}
 .pl small{font-size:13px;color:#fff;font-weight:600;line-height:1.3}
 #msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;background:var(--court);border-radius:10px;gap:10px;z-index:2}
@@ -94,7 +94,7 @@ button.go{background:var(--sun);color:var(--dark)}
 <div class="pt"><div id="fee" class="big"></div><p id="btxt"></p><div class="pb"><button id="bank" hidden>Chép số tài khoản</button><a id="qsave" class="btn" download="qr-quy-cau-long.jpg" hidden>Lưu ảnh QR</a><label id="qlab" class="btn" hidden>Tải ảnh QR lên<input id="qfile" type="file" accept="image/*"></label><button id="qdel" hidden>Gỡ QR</button></div></div></aside>
 </div>
 <section id="bench" hidden><h2>Ngoài sân tháng này</h2><div class="set" id="out"></div></section>
-<div class="acts" id="acts" hidden><button class="go" id="remind">Gửi nhắc quỹ kèm ảnh</button><button id="cfg" class="ed" hidden>Cài đặt quỹ</button></div>
+<div class="acts" id="acts" hidden><button class="go" id="remind">Chia sẻ tình trạng quỹ</button><button id="cfg" class="ed" hidden>Cài đặt quỹ</button></div>
 </div></header>
 
 <style>
@@ -273,7 +273,7 @@ function draw(){
    if(jump&&ok&&side[k]==='no')toss(o,r)});
   if(t&&n===t&&by.ok.some(u=>side[u.id]==='no'))rain()}
  side=where;shown=M;
- $('remind').disabled=!t;$('remind').textContent=by.no.length?'Gửi nhắc quỹ kèm ảnh':'Chia sẻ kết quả tháng';$('addb').textContent='Thêm từ '+mlab(M).toLowerCase();
+ $('remind').disabled=!t;$('addb').textContent='Thêm từ '+mlab(M).toLowerCase();
  $('norace').hidden=!!n;
  $('race').innerHTML=by.ok.map((u,i)=>{const p=pay[pid(M,u.id)],d=new Date(p.at);return`<li><span class="n">${i+1}</span><div><b>${esc(u.name)}</b><small>${d.getDate()}/${d.getMonth()+1}${p.day?'':' lúc '+p2(d.getHours())+':'+p2(d.getMinutes())}</small></div><b>${vnd(p.amt)}</b></li>`}).join('');
  const f0=cfg.start>first()?cfg.start:first(),a=f0>shift(M,-4)?f0:shift(M,-4),ms=[0,1,2,3,4,5].map(i=>shift(a,i)),T=ed?'button':'span';
@@ -331,7 +331,7 @@ const V={
 const seg=(n,v)=>`<div class="sx" role="radiogroup" aria-label="Giới tính">${[['m','Nam'],['f','Nữ']].map(([k,t])=>`<label><input type="radio" name="${n}" id="${n}${k}" value="${k}" ${v===k?'checked':''}>${t}</label>`).join('')}</div>`;
 const gfee=x=>(x==='f'?cfg.guestF:cfg.guestM)||cfg.guestM||cfg.guestF||0;
 const lday=()=>M===now()?ymd(new Date()):M+'-01';
-V.shot=()=>`<h3 id="dh">Gửi vào nhóm, ${mlab(M).toLowerCase()}</h3><img id="shimg" alt="Ảnh tình trạng đóng quỹ ${mlab(M).toLowerCase()}">${qr?`<label class="ck"><input type="checkbox" id="shqr" ${mem.some(u=>act(u,M)&&st(u,M)!=='ok')?'checked':''}>Kèm mã QR trong ảnh</label>`:''}<label for="shtx">Tin nhắn <span class="hint">(sửa được trước khi gửi)</span></label><textarea id="shtx" rows="6">${esc(note())}</textarea><p class="hint" id="shtip" style="margin:8px 0 0"></p><div class="row"><button type="button" class="go" data-shshare hidden>Chia sẻ ảnh và tin nhắn</button><button type="button" data-shcopy hidden>Chép ảnh</button><button type="button" data-shtext>Chép tin nhắn</button><a class="btn" id="shsave" download>Lưu ảnh</a>${X}</div>`;
+V.shot=()=>`<h3 id="dh">Gửi vào nhóm, ${mlab(M).toLowerCase()}</h3><img id="shimg" alt="Ảnh tình trạng đóng quỹ ${mlab(M).toLowerCase()}">${qr?`<label class="ck"><input type="checkbox" id="shqr" ${mem.some(u=>act(u,M)&&st(u,M)!=='ok')?'checked':''}>Kèm mã QR trong ảnh</label>`:''}<p style="margin:10px 0 0;overflow-wrap:anywhere;font-weight:600">${esc(link())}</p><p class="hint" id="shtip" style="margin:8px 0 0"></p><div class="row"><button type="button" class="go" data-shshare hidden>Chia sẻ ảnh và link</button><button type="button" data-shcopy hidden>Chép ảnh</button><button type="button" data-shtext>Chép link</button><a class="btn" id="shsave" download>Lưu ảnh</a>${X}</div>`;
 V.led=a=>{const e=a.id?led[a.id]:{},g=a.t==='guest';
  return`<h3 id="dh">${a.id?'Sửa: '+esc(e.name):g?'Khách vãng lai':a.t==='out'?'Ghi khoản chi':'Ghi khoản thu khác'}</h3>`+F('lDay',g?'Ngày đánh':'Ngày',e.d||lday(),'type="date" required')
  +(g?`<label>Giới tính</label>${seg('lsx',e.sex)}`:'')
@@ -399,16 +399,13 @@ async function poster(withQr){
   txt('Quét để đóng quỹ',tx,y+120,'700 46px '+T,D,'left',mx);txt(vnd(fee(M)),tx,y+204,'800 76px '+T,D,'left',mx);if(cfg.bank)txt(cfg.bank,tx,y+262,'600 27px '+B,D,'left',mx);if(API)txt(url,tx,y+330,'500 24px '+B,'#74484c','left',mx)}
  else if(API)txt(url,540,top+ch+60,'600 27px '+B,D,'center',1000);
  return c}
-function note(){
- const on=mem.filter(u=>act(u,M)),l=on.filter(u=>st(u,M)!=='ok'),ml=mlab(M).toLowerCase();
- return(l.length?`🏸 ${cfg.team}: nhắc quỹ ${ml}\nCòn ${l.length} người chưa qua lưới:\n`+l.map(u=>`- ${u.name}: ${vnd(left(u,M))}`).join('\n')+(cfg.due?`\nHạn đóng: ${cfg.due}/${+M.slice(5)}`:'')+(cfg.bank?`\nChuyển khoản: ${cfg.bank}`:''):`🏸 ${cfg.team}: cả ${on.length} người đã đóng đủ quỹ ${ml}!`)
- +(API?`\n${l.length?'Xem bảng và quét QR':'Xem bảng'}: ${location.origin+location.pathname}`:'')+'\nCảm ơn cả nhà!'}
+const link=()=>location.origin+location.pathname;
 let shot=null,shotUrl='',shotN=0;
 async function paintShot(){
  const me=++shotN,q=$('shqr')?.checked;shot=null;$('dlg').querySelectorAll('[data-shshare],[data-shcopy]').forEach(b=>b.disabled=true);
  try{const c=await poster(q),bl=await new Promise(f=>c.toBlob(f,'image/png'));if(me!==shotN||open?.k!=='shot')return;
   shot=new File([bl],`quy-cau-long-${M}.png`,{type:'image/png'});URL.revokeObjectURL(shotUrl);shotUrl=URL.createObjectURL(shot);$('shimg').src=shotUrl;$('shsave').href=shotUrl;$('shsave').download=shot.name;
-  const sh=!!navigator.canShare?.({files:[shot]}),cp=!!(navigator.clipboard?.write&&window.ClipboardItem),bs=$('dlg').querySelector('[data-shshare]'),bc=$('dlg').querySelector('[data-shcopy]');bs.hidden=!sh;bc.hidden=!cp;bs.disabled=bc.disabled=false;$('shtip').textContent=sh?'Vài ứng dụng chỉ nhận ảnh. Tin nhắn đã được chép sẵn, bạn chỉ cần dán thêm.':'Chép ảnh rồi dán vào nhóm, sau đó chép tin nhắn và dán tiếp.'}
+  const sh=!!navigator.canShare?.({files:[shot]}),cp=!!(navigator.clipboard?.write&&window.ClipboardItem),bs=$('dlg').querySelector('[data-shshare]'),bc=$('dlg').querySelector('[data-shcopy]');bs.hidden=!sh;bc.hidden=!cp;bs.disabled=bc.disabled=false;$('shtip').textContent=sh?'Vài ứng dụng chỉ nhận ảnh. Khi bấm Chia sẻ, link cũng được chép sẵn để bạn dán thêm.':'Chép ảnh rồi dán vào nhóm, sau đó chép link và dán tiếp.'}
  catch(e){console.error(e);toast('Chưa tạo được ảnh, thử lại nhé.')}}
 async function setPay(o,d,t){const id=pid(o.m,o.u);if(await save([{k:'pay',id,data:d&&{...d,m:o.m,mid:o.u}}],t,[{k:'pay',id,data:pay[id]||null}]))close()}
 const setOn=async(u,on,t)=>await save([mop(u,{on})],t,[same(u)])&&close();
@@ -418,8 +415,8 @@ $('dlg').addEventListener('click',async e=>{const b=e.target.closest('button');i
  if('one'in d)setOn(u,once(u.on,o.m,d.one==='1'),`${u.name}: ${d.one==='1'?'chơi':'nghỉ'} riêng ${mlab(o.m).toLowerCase()}`);
  if('in'in d)setOn(u,from(u.on,o.m,true),`${u.name} đã vào sân từ ${mlab(o.m).toLowerCase()}`);
  if('ldel'in d){const e=led[o.id];if(await save([{k:'led',id:o.id,data:null}],'Đã xoá '+e.name,[{k:'led',id:o.id,data:e}]))close()}
- if('shtext'in d)navigator.clipboard.writeText($('shtx').value).then(()=>toast('Đã chép tin nhắn, dán vào nhóm chat thôi'),()=>{$('shtx').select();toast('Máy không cho chép tự động, hãy chép phần đang bôi đen.')});
- if('shshare'in d&&shot){const text=$('shtx').value,both={files:[shot],text};navigator.clipboard?.writeText(text).catch(()=>{});navigator.share(navigator.canShare(both)?both:{files:[shot]}).catch(x=>x.name!=='AbortError'&&toast('Máy không mở được bảng chia sẻ, hãy bấm Lưu ảnh.'))}
+ if('shtext'in d)copy(link(),'Đã chép link, dán vào nhóm chat thôi');
+ if('shshare'in d&&shot){const text=link(),both={files:[shot],text};navigator.clipboard?.writeText(text).catch(()=>{});navigator.share(navigator.canShare(both)?both:{files:[shot]}).catch(x=>x.name!=='AbortError'&&toast('Máy không mở được bảng chia sẻ, hãy bấm Lưu ảnh.'))}
  if('shcopy'in d&&shot)navigator.clipboard.write([new ClipboardItem({'image/png':shot})]).then(()=>toast('Đã chép ảnh, dán vào nhóm chat thôi'),()=>toast('Máy không cho chép ảnh, hãy bấm Lưu ảnh.'));
  if('look'in d){o.look=Math.floor(Math.random()*512);$('look').innerHTML=spr(o.look,1,o.sex)}
  if('chip'in d){o.on=once(o.on,d.chip,!at(o.on,d.chip));b.classList.toggle('on',at(o.on,d.chip));b.ariaPressed=at(o.on,d.chip)}
