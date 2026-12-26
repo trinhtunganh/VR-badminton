@@ -91,7 +91,7 @@ button.go{background:var(--sun);color:var(--dark)}
 <div id="msg"><div class="big">Đang tải sổ quỹ</div></div>
 </div>
 <aside id="pay" hidden><h2>Quét để đóng quỹ</h2><button id="qimg" hidden aria-label="Phóng to mã QR"><img alt="Mã QR chuyển khoản quỹ"></button>
-<div class="pt"><div id="fee" class="big"></div><p id="btxt"></p><div class="pb"><button id="bank" hidden>Chép số tài khoản</button><a id="qsave" class="btn" download="qr-quy-cau-long.jpg" hidden>Lưu ảnh QR</a><label id="qlab" class="btn" hidden>Tải ảnh QR lên<input id="qfile" type="file" accept="image/*"></label><button id="qdel" hidden>Gỡ QR</button></div></div></aside>
+<div class="pt"><div id="fee" class="big"></div><p id="btxt"></p><div class="pb"><button id="bank" hidden>Chép số tài khoản</button><a id="qsave" class="btn" download="qr-quy-cau-long.jpg" hidden>Lưu ảnh QR</a><label id="qlab" class="btn" hidden>Tải ảnh QR lên<input id="qfile" type="file"></label><button id="qdel" hidden>Gỡ QR</button></div></div></aside>
 </div>
 <section id="bench" hidden><h2>Ngoài sân tháng này</h2><div class="set" id="out"></div></section>
 <div class="acts" id="acts" hidden><button class="go" id="remind">Chia sẻ tình trạng quỹ</button><button id="cfg" class="ed" hidden>Cài đặt quỹ</button></div>
@@ -439,7 +439,7 @@ $('book').addEventListener('click',e=>{const d=e.target.closest('button')?.datas
 $('addf').onsubmit=async e=>{e.preventDefault();const l=split($('newName').value);if(!l.length)return $('newName').focus();const sx=$('addf').querySelector('[name=nsx]:checked')?.value;if(!sx)return toast('Chọn Nam hoặc Nữ trước nhé.');const ops=mk(l,M,sx);if(await save(ops,l.length>1?`Đã thêm ${l.length} người`:`${l[0]} đã vào sân`,ops.map(o=>({...o,data:null})))){$('newName').value='';$('newName').focus()}};
 $('newName').addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(/\n/.test(t)){e.preventDefault();$('newName').value+=split(t).join(', ')}});
 $('remind').onclick=()=>{show('shot');paintShot()};
-$('qfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+$('qfile').onchange=async e=>{/* ô chọn không ghi accept=image/* vì khi đó Android chỉ mở Google Photos */const f=e.target.files[0];e.target.value='';if(!f)return;if(f.type&&!f.type.startsWith('image/'))return toast('Tệp này không phải ảnh, chọn ảnh PNG hoặc JPG nhé.');const url=URL.createObjectURL(f),im=new Image();
  try{im.src=url;await im.decode();let w=Math.min(1,1000/Math.max(im.width,im.height)),out;
   for(let q=.92;;q-=.1,w*=.88){const c=document.createElement('canvas');c.width=im.width*w;c.height=im.height*w;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',Math.max(q,.6));if(out.length<200000)break}
   await save([{k:'qr',id:'main',data:out}],'Đã treo mã QR cho cả đội',[{k:'qr',id:'main',data:qr||null}])}
