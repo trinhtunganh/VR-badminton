@@ -315,16 +315,16 @@ $('qfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
  catch{toast('Không đọc được ảnh này, thử ảnh PNG hoặc JPG.')}finally{URL.revokeObjectURL(url)}};
 $('qdel').onclick=()=>save([{k:'qr',id:'main',data:null}],'Đã gỡ mã QR',[{k:'qr',id:'main',data:qr}]);
 
-/* ---- nơi lưu dữ liệu: máy chủ Azure (bản GitHub Pages) hoặc Claude (bản xem trong Claude) ---- */
+/* ---- nơi lưu dữ liệu: Google Apps Script (bản GitHub Pages) hoặc Claude (bản xem trong Claude) ---- */
 const ls={get:k=>{try{return JSON.parse(localStorage.getItem('quy.'+k))}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem('quy.'+k):localStorage.setItem('quy.'+k,JSON.stringify(v))}catch{}}};
 const byOrder=l=>l.sort((a,b)=>a.order-b.order);
-function azure(){
+function google(){
  let ver=-1,qrv='',token=ls.get('token'),timer,bad=0;
  const call=async(q,body)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const r=await(await fetch(API+q,body?{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body),signal:c.signal}:{signal:c.signal,cache:'no-store'})).json();if(!r.ok)throw Object.assign(new Error(r.error),{code:r.code,say:1});return r}finally{clearTimeout(t)}};
  const take=async s=>{if(s.same||s.ver<ver)return;ver=s.ver;cfg=s.cfg;mem=byOrder(s.mem);pay=s.pay;loaded=true;
   if(s.qrv!==qrv){if(!s.qrv){qr='';qrv='';ls.set('qr',null)}else{const c=ls.get('qr');if(c?.v===s.qrv){qr=c.d;qrv=c.v}else call('?qr=1').then(r=>{qr=r.qr;qrv=s.qrv;ls.set('qr',{v:qrv,d:qr});draw()}).catch(()=>{ver=-1})}}
   ls.set('state',s);draw()};
- const poll=async()=>{clearTimeout(timer);if(document.hidden)return;try{await take(await call('?v='+ver));bad=0;live(1,'Đang trực tiếp')}catch{bad++;live(0,bad>1?'Mất kết nối, đang thử lại':'Đang kết nối');if(!loaded&&bad>1)msg('Chưa kết nối được máy chủ','Trang tự thử lại sau vài giây.')}timer=setTimeout(poll,bad?8000:4000)};
+ let asking=false;const poll=async()=>{clearTimeout(timer);if(document.hidden||asking)return;asking=true;try{await take(await call('?v='+ver));bad=0;live(1,'Đang trực tiếp')}catch{bad++;live(0,bad>1?'Mất kết nối, đang thử lại':'Đang kết nối');if(!loaded&&bad>1)msg('Chưa kết nối được máy chủ','Trang tự thử lại sau vài giây.')}asking=false;timer=setTimeout(poll,bad?8000:10000)};
  return{start(){const c=ls.get('state');if(c?.ok){take(c);ver=-1}poll();document.addEventListener('visibilitychange',poll);
    if(token){ed=true;call('',{action:'check',token}).catch(e=>e.code==='auth'&&leave());draw()}},
   async login(password){token=(await call('',{action:'login',password})).token;ls.set('token',token)},
@@ -348,7 +348,7 @@ function claudeDb(){
   sub('m',db.collection('members').limit(1000),x=>mem=byOrder(x.docs.map(d=>{const v={...d.data(),id:d.id};if(!v.on)v.on=Object.assign({},...(v.periods||[]).map(p=>({[p.from]:true,...(p.to&&{[p.to]:false})})));return v})));
   sub('p',db.collection('payments').orderBy('m','desc').limit(1000),x=>{pay={};x.docs.forEach(d=>pay[d.id]=d.data())});
  }}}
-store=API?azure():claudeDb();
+store=API?google():claudeDb();
 const start=s=>{if(s?.M)M=s.M;draw();store.start(s)};
 !API&&window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }

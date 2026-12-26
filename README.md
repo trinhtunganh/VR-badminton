@@ -4,20 +4,18 @@ Web theo dõi đóng quỹ hằng tháng. Ai có link cũng xem được; chỉ 
 
 **Link:** https://trinhtunganh.github.io/quy-cau-long/
 
-## Cài đặt một lần
+## Cài máy chủ một lần (Google, miễn phí)
 
-1. **GitHub Pages:** Settings → Pages → Branch `main`, thư mục `/ (root)` → Save.
-2. **Máy chủ Azure:** bấm nút dưới, tạo Resource group mới, đặt `adminPassword`, bấm Create.
-
-[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Ftrinhtunganh%2Fquy-cau-long%2Fmain%2Fazure%2Fazuredeploy.json)
-
-Nếu tên `quycaulong-tunganh` đã có người dùng, đổi `appName` rồi sửa địa chỉ trong `config.js`.
+1. Tạo một Google Sheet mới, mở **Extensions → Apps Script**, dán toàn bộ `Code.gs`, lưu.
+2. **Project Settings (bánh răng) → Script Properties**: thêm `ADMIN_PASSWORD`, tối thiểu 8 ký tự.
+3. Chọn hàm `caiDat`, bấm **Run**, cho phép script truy cập đúng bảng tính này.
+4. **Deploy → New deployment → Web app**: Execute as **Me**, Who has access **Anyone**. Chép địa chỉ `/exec` vào `config.js`.
 
 ## Vận hành
 
-- **Đổi mật khẩu:** Function App → Settings → Environment variables → `ADMIN_PASSWORD`. Đổi xong, mọi phiên đăng nhập cũ hết hiệu lực. Không ghi mật khẩu vào repo này.
-- **Sửa máy chủ:** sửa trong `azure/`, chạy `./build.sh`, push, rồi Restart Function App.
-- Sai mật khẩu 8 lần trong 10 phút thì địa chỉ đó bị chặn tạm.
+- **Đổi mật khẩu:** sửa `ADMIN_PASSWORD` trong Script Properties. Mọi phiên đăng nhập cũ hết hiệu lực. Không ghi mật khẩu vào repo này.
+- **Sửa `Code.gs`:** dán bản mới vào Apps Script rồi **Deploy → Manage deployments → Edit → New version** để giữ nguyên địa chỉ.
+- Không sửa tay các trang dữ liệu trong Sheet.
 
 ## Cấu trúc
 
@@ -25,4 +23,4 @@ Nếu tên `quycaulong-tunganh` đã có người dùng, đổi `appName` rồi 
 | --- | --- |
 | `index.html` | Toàn bộ giao diện |
 | `config.js` | Địa chỉ máy chủ |
-| `azure/` | Azure Functions + Table Storage, không dùng thư viện ngoài |
+| `Code.gs` | Máy chủ Google Apps Script |
