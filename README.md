@@ -2,7 +2,7 @@
 
 Web theo dõi đóng quỹ hằng tháng. Ai có link cũng xem được; chỉ thủ quỹ có mật khẩu admin mới sửa được.
 
-**Link:** https://trinhtunganh.github.io/quy-cau-long/
+**Link:** https://trinhtunganh.github.io/VR-badminton/
 
 ## Cài máy chủ một lần (Google, miễn phí)
 
