@@ -242,7 +242,7 @@ function draw(){
  if(!loaded)return;
  $('team').textContent=cfg?.team||'Quỹ đội cầu lông';
  document.querySelectorAll('.ed').forEach(e=>e.hidden=!ed);
- $('prev').disabled=cfg?.start?M<=cfg.start:mem.length>0&&M<=[first(),now(),...Object.values(led).map(e=>e.d.slice(0,7))].sort()[0];$('next').disabled=M>=shift(now(),12);
+ $('prev').disabled=cfg?.start?M<=cfg.start:mem.length>0&&M<=[first(),now(),...Object.values(led).map(em)].sort()[0];$('next').disabled=M>=shift(now(),12);
  const empty=!cfg||!mem.length;
  $('acts').hidden=empty;$('low').hidden=empty;
  $('pay').hidden=!cfg||!(qr||cfg.bank||ed);
@@ -284,20 +284,21 @@ function draw(){
  book();
 }
 
-const LT={guest:'Vãng lai',in:'Thu khác',out:'Chi'};
 /* tiền thật đã vào, ra: khách chưa trả thì chưa tính */
 const cash=e=>e.t==='out'?-e.amt:e.t==='guest'&&!e.paid?0:e.amt;
+/* d: ngày thật; m: tháng quỹ được tính (khoản chi, thu khác có thể trả trước hoặc sau tháng đó) */
+const em=e=>e.m||e.d.slice(0,7),dmy=d=>{const[y,m,o]=d.split('-').map(Number);return o+'/'+m+'/'+y};
 function book(){
  let open0=0,due=0,gs=0,ot=0,out=0,wait=0;
  for(const k in pay){const m=k.slice(0,7),a=pay[k].amt||0;if(m<M)open0+=a;else if(m===M)due+=a}
  const days={};
- for(const id in led){const e=led[id],m=e.d.slice(0,7);if(m<M)open0+=cash(e);if(m!==M)continue;(days[e.d]??=[]).push({...e,id});if(e.t==='out')out+=e.amt;else if(e.t==='in')ot+=e.amt;else if(e.paid)gs+=e.amt;else wait+=e.amt}
+ for(const id in led){const e=led[id],m=em(e);if(m<M)open0+=cash(e);if(m!==M)continue;(days[e.t==='guest'?e.d:e.t]??=[]).push({...e,id});if(e.t==='out')out+=e.amt;else if(e.t==='in')ot+=e.amt;else if(e.paid)gs+=e.amt;else wait+=e.amt}
  const end=open0+due+gs+ot-out,sg=n=>(n<0?'−':'')+vnd(Math.abs(n));
  $('bkh').textContent='Thu chi '+mlab(M).toLowerCase();
  $('sum').innerHTML=[['Dư đầu tháng',sg(open0)],['Quỹ tháng đã thu',vnd(due)],[ot?'Vãng lai và thu khác':'Khách vãng lai',vnd(gs+ot)],['Đã chi',sg(-out)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')+`<div class="end ${end<0?'neg':''}"><dt>Quỹ còn lại</dt><dd>${sg(end)}</dd></div>`;
- const T=ed?'button':'div',ds=Object.keys(days).sort().reverse(),W=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
- const h=ds.map(d=>{const[y,m,o]=d.split('-').map(Number),l=days[d].sort((a,b)=>(a.t==='out')-(b.t==='out')||a.at-b.at),n=l.reduce((t,e)=>t+cash(e),0),g=l.filter(e=>e.t==='guest').length;
-  return`<section><h3>${W[new Date(y,m-1,o).getDay()]} ${o}/${m}${g?`, ${g} khách`:''}<span>${n>0?'+':''}${sg(n)}</span></h3><ul>`+l.map(e=>{const w=e.t==='guest'&&!e.paid;return`<li><${T} class="it ${e.t} ${w?'wait':''}" ${ed?`data-l="${esc(e.id)}"`:''}><span class="av">${e.t==='guest'?spr(e.look||0,e.paid,e.sex):e.t==='out'?'−':'+'}</span><span class="tx"><b>${esc(e.name)}</b><small class="${w?'due':''}">${w?'Vãng lai, chờ gửi tiền':LT[e.t]}</small></span><b>${e.t==='out'?'−':w?'':'+'}${vnd(e.amt)}</b></${T}></li>`}).join('')+'</ul></section>'}).join('');
+ const T=ed?'button':'div',ds=[...['out','in'].filter(k=>days[k]),...Object.keys(days).filter(k=>k>'0'&&k<'9').sort().reverse()],W=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+ const h=ds.map(d=>{const gs=d!=='out'&&d!=='in',[y,m,o]=gs?d.split('-').map(Number):[],l=days[d].sort((a,b)=>gs?a.at-b.at:a.d<b.d?1:a.d>b.d?-1:a.at-b.at),n=l.reduce((t,e)=>t+cash(e),0);
+  return`<section><h3>${gs?`Vãng lai ${W[new Date(y,m-1,o).getDay()].toLowerCase()} ${o}/${m}, ${l.length} khách`:d==='out'?'Khoản chi trong tháng':'Thu khác trong tháng'}<span>${n>0?'+':''}${sg(n)}</span></h3><ul>`+l.map(e=>{const w=e.t==='guest'&&!e.paid;return`<li><${T} class="it ${e.t} ${w?'wait':''}" ${ed?`data-l="${esc(e.id)}"`:''}><span class="av">${e.t==='guest'?spr(e.look||0,e.paid,e.sex):e.t==='out'?'−':'+'}</span><span class="tx"><b>${esc(e.name)}</b><small class="${w?'due':''}">${w?'Chờ gửi tiền':e.t==='guest'?'Đã gửi tiền':(e.t==='out'?'Ngày chi ':'Ngày nhận ')+dmy(e.d)}</small></span><b>${e.t==='out'?'−':w?'':'+'}${vnd(e.amt)}</b></${T}></li>`}).join('')+'</ul></section>'}).join('');
  if($('days')._h!==h)$('days').innerHTML=$('days')._h=h;
  $('noday').hidden=!!ds.length;$('noday').textContent=ed?'Chưa có khách vãng lai hay khoản chi nào. Quỹ cũ còn dư thì ghi vào "Thu khác".':'Tháng này chưa có khách vãng lai hay khoản chi nào.';
  if(wait)$('sum').children[2].firstChild.insertAdjacentHTML('beforeend',` <span>(chờ thêm ${vnd(wait)})</span>`);
@@ -333,7 +334,7 @@ const gfee=x=>(x==='f'?cfg.guestF:cfg.guestM)||cfg.guestM||cfg.guestF||0;
 const lday=()=>M===now()?ymd(new Date()):M+'-01';
 V.shot=()=>`<h3 id="dh">Gửi vào nhóm, ${mlab(M).toLowerCase()}</h3><img id="shimg" alt="Ảnh tình trạng đóng quỹ ${mlab(M).toLowerCase()}">${qr?`<label class="ck"><input type="checkbox" id="shqr" ${mem.some(u=>act(u,M)&&st(u,M)!=='ok')?'checked':''}>Kèm mã QR trong ảnh</label>`:''}<p style="margin:10px 0 0;overflow-wrap:anywhere;font-weight:600">${esc(link())}</p><p class="hint" id="shtip" style="margin:8px 0 0"></p><div class="row"><button type="button" class="go" data-shshare hidden>Chia sẻ ảnh và link</button><button type="button" data-shcopy hidden>Chép ảnh</button><button type="button" data-shtext>Chép link</button><a class="btn" id="shsave" download>Lưu ảnh</a>${X}</div>`;
 V.led=a=>{const e=a.id?led[a.id]:{},g=a.t==='guest';
- return`<h3 id="dh">${a.id?'Sửa: '+esc(e.name):g?'Khách vãng lai':a.t==='out'?'Ghi khoản chi':'Ghi khoản thu khác'}</h3>`+F('lDay',g?'Ngày đánh':'Ngày',e.d||lday(),'type="date" required')
+ return`<h3 id="dh">${a.id?'Sửa: '+esc(e.name):g?'Khách vãng lai':a.t==='out'?'Ghi khoản chi':'Ghi khoản thu khác'}</h3>`+F('lDay',g?'Ngày đánh':a.t==='out'?'Ngày chi thật':'Ngày nhận tiền',e.d||(g?lday():ymd(new Date())),'type="date" required')+(g?'':`<label for="lMon">Tính vào quỹ của tháng</label>${msel('lMon',a.id?em(e):M)}`)
  +(g?`<label>Giới tính</label>${seg('lsx',e.sex)}`:'')
  +F('lName',g?(a.id?'Tên khách':'Tên khách <span class="hint">(nhiều người cùng giới thì cách nhau bằng dấu phẩy)</span>'):'Nội dung',e.name,`maxlength="${g&&!a.id?600:60}" required list="lList" placeholder="${g?'Tên khách':a.t==='out'?'Tiền sân, tiền cầu…':'Quỹ cũ chuyển sang, tài trợ…'}"`)
  +`<datalist id="lList">${(g?[...new Set([...Object.values(led).filter(x=>x.t==='guest').map(x=>x.name),...mem.map(u=>u.name)])]:a.t==='out'?['Tiền sân','Tiền cầu','Nước uống','Liên hoan','Giải đấu']:['Quỹ cũ chuyển sang','Tài trợ']).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`
@@ -354,9 +355,9 @@ $('dlg').addEventListener('submit',async e=>{e.preventDefault();const bad=e.targ
   const old=cfg?.fees||[],fees=old.length&&amt===fee(m)?old:[...old.filter(f=>f.from!==m),{from:m,amt}];
   if(await save([{k:'cfg',id:'main',data:{team:$('fTeam').value.trim(),due:+$('fDue').value||null,bank:$('fBank').value.trim(),fees,start:$('fStart')?.value||m,guestM:$('fGm')?num($('fGm').value):0,guestF:$('fGf')?num($('fGf').value):0}},...mk(l,m,'m'),...mk(lf,m,'f')],'Đã lưu sổ quỹ'))close()}
  if(o.k==='led'){const g=o.t==='guest',old=o.id&&led[o.id],d=$('lDay').value,amt=num($('lAmt').value),sex=g?$('dlg').querySelector('[name=lsx]:checked')?.value:undefined,nm=g&&!o.id?split($('lName').value):[$('lName').value.trim()];
-  if(g&&!sex)return toast('Chọn Nam hoặc Nữ trước nhé.');if(!nm[0]){$('lName').focus();return toast(g?'Nhập tên khách.':'Nhập nội dung.')}if(cfg.start&&d.slice(0,7)<cfg.start){$('lDay').focus();return toast('Sổ bắt đầu từ '+mlab(cfg.start).toLowerCase()+', chọn ngày từ tháng đó trở đi nhé.')}if(!amt){$('lAmt').focus();return toast('Số tiền đang là 0.')}
-  const ops=nm.map((name,i)=>({k:'led',id:o.id||Date.now().toString(36)+i.toString(36)+Math.random().toString(36).slice(2,7),data:{t:o.t,d,name,amt,at:old?old.at:Date.now()+i,...(g&&{sex,paid:$('lPaid').checked,look:old?.look??Math.floor(Math.random()*512)})}}));
-  if(await save(ops,o.id?'Đã lưu '+nm[0]:nm.length>1?`Đã ghi ${nm.length} khách, ${vnd(amt*nm.length)}`:`Đã ghi ${nm[0]}, ${vnd(amt)}`,ops.map(x=>({k:'led',id:x.id,data:old||null})))){M=d.slice(0,7);close()}}
+  if(g&&!sex)return toast('Chọn Nam hoặc Nữ trước nhé.');if(!nm[0]){$('lName').focus();return toast(g?'Nhập tên khách.':'Nhập nội dung.')}const mo=g?d.slice(0,7):$('lMon').value;if(cfg.start&&mo<cfg.start){$(g?'lDay':'lMon').focus();return toast('Sổ bắt đầu từ '+mlab(cfg.start).toLowerCase()+', chọn từ tháng đó trở đi nhé.')}if(!amt){$('lAmt').focus();return toast('Số tiền đang là 0.')}
+  const ops=nm.map((name,i)=>({k:'led',id:o.id||Date.now().toString(36)+i.toString(36)+Math.random().toString(36).slice(2,7),data:{t:o.t,d,name,amt,at:old?old.at:Date.now()+i,...(!g&&{m:mo}),...(g&&{sex,paid:$('lPaid').checked,look:old?.look??Math.floor(Math.random()*512)})}}));
+  if(await save(ops,o.id?'Đã lưu '+nm[0]:nm.length>1?`Đã ghi ${nm.length} khách, ${vnd(amt*nm.length)}`:`Đã ghi ${nm[0]}, ${vnd(amt)}`,ops.map(x=>({k:'led',id:x.id,data:old||null})))){M=mo;close()}}
  if(o.k==='mem'){const name=$('fName').value.trim();if(!name)return toast('Tên đang trống.');if(await save([mop(u,{name,look:o.look??(u.look||0),sex:o.sex,on:o.on})],'Đã lưu '+name,[same(u)]))close()}
  if(o.k==='pay'){const amt=num($('fAmt').value),p=pay[pid(o.m,o.u)],full=$('fFull').checked;if(!amt&&!full)return toast('Số tiền đang là 0.');
   const day=$('fDay').value,ch=day!==$('fDay').defaultValue;
