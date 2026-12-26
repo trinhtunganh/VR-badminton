@@ -45,12 +45,13 @@ button.go{background:var(--sun);color:var(--dark)}
 .set{display:flex;flex-wrap:wrap;gap:12px 6px}
 .net{position:absolute;left:50%;top:-12px;bottom:-12px;width:14px;margin-left:-7px;border:solid #fff;border-width:0 4px 0 0;background:repeating-linear-gradient(0deg,#fff9 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,#fff9 0 1px,transparent 1px 5px),#063f36;pointer-events:none}
 .net::before,.net::after{content:"";position:absolute;left:-3px;width:20px;height:12px;border-radius:4px;background:var(--dark)}.net::before{top:-4px}.net::after{bottom:-4px}
-#top .pl{position:relative;width:86px;padding:0;background:none;display:flex;flex-direction:column;align-items:center;border-radius:12px;color:var(--dark)}
-.pl svg{width:74px;height:85px;display:block;transform-origin:50% 100%}
+#top .pl{position:relative;width:var(--s,86px);padding:0;background:none;display:flex;flex-direction:column;align-items:center;border-radius:12px;color:var(--dark)}
+.pl svg{width:calc(var(--s,86px)*.86);height:calc(var(--s,86px)*.98);display:block;transform-origin:50% 100%}
 .pl.ok svg{animation:hop 1.5s infinite ease-in-out;animation-delay:var(--d)}
 @keyframes hop{0%,60%,100%{transform:none}75%{transform:translateY(-7px)}90%{transform:scaleY(.96)}}
 .pl span{background:#fff;border-radius:9px;padding:3px 8px;font-size:13px;line-height:1.2;font-weight:600;max-width:100%;overflow-wrap:anywhere;margin-top:-6px;position:relative}
 .pl.ok span{background:var(--sun)}
+.pl b{font-weight:inherit}.nk,#court.tiny .fu{display:none}#court.tiny .nk{display:inline}#court.tiny .pl span{padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}#court.tiny .set{gap:8px 4px}#bench{--s:72px}
 .pl small{font-size:13px;color:#fff;font-weight:600;line-height:1.3}
 #msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;background:var(--court);border-radius:10px;gap:10px;z-index:2}
 #msg .big{font-size:28px;font-weight:700}#msg p{margin:0 auto;max-width:44ch}
@@ -73,7 +74,7 @@ button.go{background:var(--sun);color:var(--dark)}
 #court{grid-template-columns:minmax(0,1fr)}#court .land{display:none}#court .port{display:block}
 .half{min-height:210px;padding:20px 14px 26px}.half+.half{padding-top:30px}
 .net{display:none}.half+.half::before{content:"";position:absolute;left:-10px;right:-10px;top:-7px;height:14px;border-top:4px solid #fff;border-inline:8px solid var(--dark);background:repeating-linear-gradient(90deg,#fff9 0 1px,transparent 1px 6px),repeating-linear-gradient(0deg,#fff9 0 1px,transparent 1px 5px),#063f36}
-.set{gap:10px 2px}#top .pl{width:76px}}
+.set{gap:10px 2px}}
 </style>
 <header id="top"><div class="in">
 <div class="bar"><h1 id="team">Quỹ đội cầu lông</h1><div class="bar" style="gap:14px"><div id="live" role="status"><i></i><span>Đang kết nối</span></div><button id="login" hidden>Quản trị</button></div></div>
@@ -115,7 +116,10 @@ td .c{display:grid;place-items:center;width:44px;height:44px;min-height:0;paddin
 .c i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:700 13px/1 "Be Vietnam Pro",sans-serif;border:2px solid var(--line)}
 .c.ok i{background:var(--court);border-color:var(--court);color:#fff}.c.part i{background:var(--sun);border-color:var(--sun);color:var(--dark)}.c.late i{border-color:var(--red);color:var(--red)}.c.off i{border-style:dashed;color:var(--soft)}
 td.owe{font-weight:700;text-align:right;white-space:nowrap}td.owe.y{color:var(--red)}
-#addf{margin-bottom:16px}#addf label{font-size:14px;color:var(--soft)}#addf div{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}#addf input{flex:1 1 180px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:transparent}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sx{display:flex;gap:0;border:2px solid var(--line);border-radius:12px;padding:0;margin:0;overflow:hidden;width:fit-content}#low .sx label,dialog .sx label{position:relative;display:grid;place-items:center;min-width:58px;min-height:44px;margin:0;padding:0 14px;font-size:16px;font-weight:600;cursor:pointer;color:var(--ink)}
+.sx label:has(:checked){background:var(--court);color:#fff!important}.sx input[type=radio]{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}.sx label:has(:focus-visible){box-shadow:inset 0 0 0 3px var(--sun)}
+#addf{margin-bottom:16px}#addf label{font-size:14px;color:var(--soft)}#addf div{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}#addf input:not([type=radio]){flex:1 1 180px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:transparent}
 th button{background:none;color:inherit;min-width:44px;padding:4px;font-size:14px}th.r{text-align:right}
 th.now,td.now{background:light-dark(#fff3b0,#57401a)}th.now button{color:var(--ink);font-weight:800}th.now{border-radius:12px 12px 0 0}th.sel button{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;color:var(--ink)}
 tr.gone .name,tr.gone .name button,tr.gone .owe:not(.y){color:light-dark(#8d7f81,#957d80)}tr.gone .name{font-weight:500}td.out .c i{background:light-dark(#e4dcdc,#3b2b2f);border-color:transparent;color:light-dark(#7b6d6f,#a8969a)}
@@ -125,7 +129,7 @@ tr.gone .name,tr.gone .name button,tr.gone .owe:not(.y){color:light-dark(#8d7f81
 </style>
 <main id="low" hidden><div class="in two">
 <section><h2>Thứ tự về đích</h2><ol id="race"></ol><p id="norace" class="mut">Chưa ai đóng tháng này. Ghế đầu bảng còn trống.</p></section>
-<section><h2>Thành viên theo tháng</h2><form id="addf" class="ed" hidden><label for="newName">Thêm người, nhiều tên thì cách nhau bằng dấu phẩy</label><div><input id="newName" autocomplete="off" placeholder="Tên thành viên" maxlength="2000"><button class="go" id="addb">Thêm</button></div></form><div class="scroll"><table id="grid"></table></div>
+<section><h2>Thành viên theo tháng</h2><form id="addf" class="ed" hidden><label for="newName">Thêm người, nhiều tên thì cách nhau bằng dấu phẩy</label><div><fieldset class="sx" id="addsx"><legend class="vh">Giới tính</legend><label><input type="radio" name="nsx" value="m" id="nsxM">Nam</label><label><input type="radio" name="nsx" value="f" id="nsxF">Nữ</label></fieldset><input id="newName" autocomplete="off" placeholder="Tên thành viên" maxlength="2000"><button class="go" id="addb">Thêm</button></div></form><div class="scroll"><table id="grid"></table></div>
 <p class="key"><span class="c ok"><i>✓</i>Đã đóng</span><span class="c part"><i>½</i>Đóng một phần</span><span class="c late"><i>!</i>Chưa đóng</span><span class="c off"><i>–</i>Không tham gia</span><span><b class="sw"></b>Tháng này</span></p></section>
 </div></main>
 
@@ -134,7 +138,7 @@ dialog{border:0;border-radius:20px;padding:22px;width:min(440px,calc(100vw - 24p
 dialog::backdrop{background:#2b0b10b0}
 dialog h3{font-size:26px;font-weight:800;margin-bottom:4px}dialog p{margin:0 0 12px}
 dialog label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
-dialog input:not([type=checkbox]),dialog textarea,dialog select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:transparent;font-size:16px}
+dialog input:not([type=checkbox]):not([type=radio]),dialog textarea,dialog select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:transparent;font-size:16px}
 dialog textarea{min-height:110px;resize:vertical}
 dialog label.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}.ck input{width:22px;height:22px;accent-color:var(--court)}
 .sw{width:22px;height:22px;border-radius:6px;background:light-dark(#fff3b0,#57401a);border:1px solid var(--line)}#look{width:130px;margin:0 auto 8px;background:var(--court);border-radius:16px;padding:8px 10px 0}#look svg{display:block}.full{width:100%;max-height:65vh;object-fit:contain;background:#fff;border-radius:12px}
@@ -165,10 +169,14 @@ const SH=['#ffffff','#ff4f7b','#2f6bff','#ffb01f','#8c4bff','#19b7e6','#ff7a1a',
 const hair=[c=>`<path fill="${c}" d="M21 37C19 17 31 15 41 16 55 16 61 24 59 37 54 29 47 27 36 28 29 28 24 30 21 37Z"/>`,
 c=>`<path fill="${c}" d="M20 56C15 22 27 14 40 14S65 22 60 56L54 54C57 40 54 30 47 28 38 32 30 30 27 32 24 40 26 48 26 54Z"/>`,
 c=>`<circle cx="40" cy="12" r="8" fill="${c}"/><path fill="${c}" d="M21 38C20 22 29 17 40 17S60 22 59 38C54 28 47 26 40 26S26 28 21 38Z"/>`,
-c=>`<path fill="${c}" d="M20 36 22 22 27 24 29 14 36 19 41 11 47 19 54 14 55 23 61 24 59 37C52 28 30 28 20 36Z"/>`];
-const spr=(k,ok)=>{const s=SH[k%8],f=SK[(k>>3)%4],h=HR[(k>>5)%4],b=SH[(k+3)%8];
+c=>`<path fill="${c}" d="M20 36 22 22 27 24 29 14 36 19 41 11 47 19 54 14 55 23 61 24 59 37C52 28 30 28 20 36Z"/>`,
+c=>`<path fill="${c}" d="M21 35C20 20 29 15 40 15S60 20 59 35L56 28Q40 21 24 28Z"/>`,
+c=>`<path fill="${c}" d="M55 22C72 14 78 34 68 52 66 42 63 34 55 32Z"/><path fill="${c}" d="M21 38C20 20 29 15 40 15S60 20 59 38C54 27 47 25 40 25S26 27 21 38Z"/>`,
+c=>`<path fill="${c}" d="M20 46C14 22 27 14 40 14S66 22 60 46L55 45C57 36 53 29 46 27 38 31 30 30 26 33 25 38 25 42 25 45Z"/>`];
+const HAIR={m:[0,3,4,0],f:[1,2,5,6]};
+const spr=(k,ok,sx)=>{const s=SH[k%8],f=SK[(k>>3)%4],h=HR[(k>>5)%4],b=SH[(k+3)%8];
 const rk=(t,x)=>`<g transform="${t}"><path d="M0 0V-19" stroke="#2b0b10" stroke-width="3" stroke-linecap="round"/><ellipse cy="-30" rx="8.5" ry="11.5" fill="#fff" fill-opacity=".45" stroke="${b}" stroke-width="3"/><path d="M-4-39V-21M0-41V-19M4-39V-21M-8-33H8M-8-27H8" stroke="#fff" stroke-width=".8"/></g>`;
-return`<svg viewBox="0 0 84 96" aria-hidden="true">${ok?rk('translate(70 50) rotate(6)'):rk('translate(68 84) rotate(158) scale(.72)')}<path d="${ok?'M57 72Q68 68 70 50':'M57 72Q68 74 68 84'}" stroke="${f}" stroke-width="8" stroke-linecap="round" fill="none"/>${ok?`<path d="M23 72Q11 66 12 52" stroke="${f}" stroke-width="8" stroke-linecap="round" fill="none"/>`:''}<path fill="${s}" d="M17 96C16 70 25 62 40 62S64 70 63 96Z"/><path d="M52 64C62 69 63 80 63 96H53C55 82 55 72 52 64Z" fill="#2b0b10" opacity=".16"/><path fill="${f}" d="M34 54H46V63Q40 69 34 63Z"/><circle cx="40" cy="38" r="19" fill="${f}"/>${hair[(k>>7)%4](h)}<path d="M22 31Q40 24 58 31" stroke="${b}" stroke-width="5" fill="none"/>${ok?'<path d="M29 40Q32 36 35 40M45 40Q48 36 51 40" stroke="#2b0b10" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M33 45H47Q46 54 40 54T33 45Z" fill="#8c1f2b"/>':'<circle cx="32" cy="40" r="2.3" fill="#2b0b10"/><circle cx="48" cy="40" r="2.3" fill="#2b0b10"/><path d="M35 49Q40 46 45 49" stroke="#2b0b10" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M57 34Q62 41 57 43 52 41 57 34Z" fill="#8fe3ff"/>'}</svg>`};
+return`<svg viewBox="0 0 84 96" aria-hidden="true">${ok?rk('translate(70 50) rotate(6)'):rk('translate(68 84) rotate(158) scale(.72)')}<path d="${ok?'M57 72Q68 68 70 50':'M57 72Q68 74 68 84'}" stroke="${f}" stroke-width="8" stroke-linecap="round" fill="none"/>${ok?`<path d="M23 72Q11 66 12 52" stroke="${f}" stroke-width="8" stroke-linecap="round" fill="none"/>`:''}<path fill="${s}" d="M17 96C16 70 25 62 40 62S64 70 63 96Z"/><path d="M52 64C62 69 63 80 63 96H53C55 82 55 72 52 64Z" fill="#2b0b10" opacity=".16"/><path fill="${f}" d="M34 54H46V63Q40 69 34 63Z"/><circle cx="40" cy="38" r="19" fill="${f}"/>${hair[HAIR[sx]?HAIR[sx][(k>>7)%4]:(k>>7)%4](h)}<path d="M22 31Q40 24 58 31" stroke="${b}" stroke-width="5" fill="none"/>${sx==='f'?'<path d="M28 38 25 36M52 38 55 36" stroke="#2b0b10" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="46" r="2.6" fill="#ff4f7b" opacity=".45"/><circle cx="52" cy="46" r="2.6" fill="#ff4f7b" opacity=".45"/>':''}${ok?'<path d="M29 40Q32 36 35 40M45 40Q48 36 51 40" stroke="#2b0b10" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M33 45H47Q46 54 40 54T33 45Z" fill="#8c1f2b"/>':'<circle cx="32" cy="40" r="2.3" fill="#2b0b10"/><circle cx="48" cy="40" r="2.3" fill="#2b0b10"/><path d="M35 49Q40 46 45 49" stroke="#2b0b10" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M57 34Q62 41 57 43 52 41 57 34Z" fill="#8fe3ff"/>'}</svg>`};
 const shut='<svg viewBox="0 0 40 48"><path d="M4 3 15 34H25L36 3 28 8 20 2 12 8Z" fill="#fff" stroke="#2b0b10" stroke-width="2" stroke-linejoin="round"/><path d="M12 8 18 34M28 8 22 34M9 18H31" stroke="#2b0b10" stroke-width="1.4"/><path d="M13 34H27V38A7 8 0 0 1 13 38Z" fill="#ff4f7b" stroke="#2b0b10" stroke-width="2"/></svg>';
 
 const fee=m=>{const l=(cfg?.fees||[]).slice().sort((a,b)=>a.from<b.from?-1:1);let r=l[0]?.amt||0;for(const f of l)if(f.from<=m)r=f.amt;return r};
@@ -192,6 +200,22 @@ s.animate([...Array(13)].map((_,i)=>{const[x,y]=pt(i/12);return{transform:`trans
 function rain(){if(calm.matches)return;for(let i=0;i<26;i++){const s=document.createElement('div');s.className='fly';s.innerHTML=shut;document.body.append(s);const x=Math.random()*(innerWidth-30);
 s.animate([{transform:`translate(${x}px,-60px) rotate(0)`},{transform:`translate(${x+Math.random()*120-60}px,${innerHeight+60}px) rotate(${Math.random()*700-350}deg)`}],{duration:1800+Math.random()*1600,delay:Math.random()*700,fill:'backwards',easing:'ease-in'}).onfinish=()=>s.remove()}}
 
+/* Cỡ hình lớn nhất sao cho cả đội vẫn đứng vừa một nửa sân. Tính theo tổng số người của tháng,
+   nên cỡ không nhảy mỗi khi có người qua lưới. Đông quá mức nhỏ nhất thì sân dài thêm. */
+let headcount=0;
+/* tên gọi khi sân đông: chữ cuối; trùng thì thêm chữ cái đầu của chữ trước, vẫn trùng thì giữ hai chữ cuối */
+function nick(l){
+ const last=n=>{const w=n.split(/\s+/);return w.length>1&&/^(\d+|.)$/u.test(w.at(-1))?w.slice(-2).join(' '):w.at(-1)};
+ const mid=n=>{const w=n.split(/\s+/),z=last(n),q=w[w.length-1-z.split(' ').length];return q?q[0]+'. '+z:z},two=n=>n.split(/\s+/).slice(-2).join(' ');
+ const r={};let rest=l;for(const f of[last,mid,two]){const c={};rest.forEach(u=>{const k=f(u.name);c[k]=(c[k]||0)+1});rest=rest.filter(u=>{const k=f(u.name);r[u.id]=k;return c[k]>1})}
+ return r}
+function fit(){
+ const W=$('no').clientWidth;if(!W||!headcount)return;const phone=innerWidth<=640,H=phone?320:400;
+ let s=phone?96:116;const min=phone?46:50;
+ for(;s>min;s-=2){const tiny=s<64,gx=tiny?4:phone?2:6,gy=tiny?8:phone?10:12,cols=Math.floor((W+gx)/(s+gx)),rows=Math.ceil(headcount/cols);if(rows*(s*.98+(tiny?14:32)+gy)-gy<=H)break}
+ $('court').style.setProperty('--s',s+'px');$('court').classList.toggle('tiny',s<64);
+}
+const fitWatch=new ResizeObserver(fit);fitWatch.observe($('court'));
 function draw(){
  $('mon').textContent=mlab(M);$('today').hidden=M===now();$('isnow').hidden=M!==now();
  $('login').hidden=!API;$('login').textContent=ed?'Thoát quản trị':'Quản trị';
@@ -216,11 +240,12 @@ function draw(){
  if(cfg.due&&by.no.length){const[y,o]=M.split('-').map(Number),d=Math.round((new Date(y,o-1,cfg.due)-new Date(new Date().setHours(0,0,0,0)))/864e5);s+=` Hạn ${cfg.due}/${o}, `+(d>0?`còn ${d} ngày.`:d?`đã quá ${-d} ngày.`:'là hôm nay!')}
  $('sub').textContent=s;$('nNo').textContent=by.no.length;$('nOk').textContent=n;
  const same=shown===M,old=new Map();if(same)els.forEach((e,k)=>old.set(k,e.getBoundingClientRect()));
+ headcount=t;fit();const nk=nick([...by.no,...by.ok]);
  $('bench').hidden=!by.out.length;
  const keep=new Set([...by.no,...by.ok,...by.out].map(u=>u.id));els.forEach((e,k)=>{if(!keep.has(k)){e.remove();els.delete(k)}});
  for(const k of['no','ok','out'])by[k].forEach((u,i)=>{let e=els.get(u.id);if(!e){e=document.createElement('button');e.className='pl';e.dataset.u=u.id;els.set(u.id,e)}
-  const part=k==='no'&&amtOf(u,M)>0,key=[k,u.name,u.look,part&&left(u,M)].join('|');
-  if(e.dataset.k!==key){e.dataset.k=key;e.className='pl '+k;e.style.setProperty('--d',-((u.look||0)%15)/10+'s');e.innerHTML=spr(u.look||0,k==='ok')+`<span>${esc(u.name)}</span>`+(part?`<small>thiếu ${vnd(left(u,M))}</small>`:'')}
+  const part=k==='no'&&amtOf(u,M)>0,key=[k,u.name,nk[u.id],u.look,u.sex,part&&left(u,M)].join('|');
+  if(e.dataset.k!==key){e.dataset.k=key;e.className='pl '+k;e.style.setProperty('--d',-((u.look||0)%15)/10+'s');e.innerHTML=spr(u.look||0,k==='ok',u.sex)+`<span title="${esc(u.name)}"><b class="fu">${esc(u.name)}</b><b class="nk">${esc(nk[u.id]||u.name)}</b></span>`+(part?`<small>thiếu ${vnd(left(u,M))}</small>`:'')}
   if($(k).children[i]!==e)$(k).insertBefore(e,$(k).children[i]||null)});
  const where={};for(const k in by)by[k].forEach(u=>where[u.id]=k);
  if(same){els.forEach((e,k)=>{const o=old.get(k);if(!o||calm.matches)return;const r=e.getBoundingClientRect(),x=o.x-r.x,y=o.y-r.y;if(!x&&!y)return;const jump=where[k]!==side[k],ok=where[k]==='ok';
@@ -247,7 +272,7 @@ async function save(ops,ok,undo){if(busy)return false;busy=true;lock(true);
 const mop=(u,x)=>{const{id,...d}={...u,...x};return{k:'mem',id,data:x===null?null:d}},same=u=>{const{id,...d}=u;return{k:'mem',id,data:d}};
 const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch{show('copy',{t})}};
 const split=s=>s.split(/[\n,;]+/).map(x=>x.trim().slice(0,40)).filter(Boolean);
-const mk=(l,m)=>l.map((name,i)=>({k:'mem',id:Date.now().toString(36)+i.toString(36)+Math.random().toString(36).slice(2,7),data:{name,order:Date.now()+i,look:Math.floor(Math.random()*512),on:{[m]:true}}}));
+const mk=(l,m,sex)=>l.map((name,i)=>({k:'mem',id:Date.now().toString(36)+i.toString(36)+Math.random().toString(36).slice(2,7),data:{name,order:Date.now()+i,look:Math.floor(Math.random()*512),sex,on:{[m]:true}}}));
 
 const U=id=>mem.find(u=>u.id===id),F=(id,l,v='',x='')=>`<label for="${id}">${l}</label><input id="${id}" value="${esc(v)}" autocomplete="off" ${x}>`;
 const money='inputmode="numeric" data-money',grp=n=>n?(+n).toLocaleString('vi-VN'):'';
@@ -256,11 +281,11 @@ const bank=v=>F('fBank','Số tài khoản, ngân hàng, tên người nhận <s
 const X='<button type="button" data-x>Thoát</button>';
 const V={
  login:()=>`<h3 id="dh">Đăng nhập quản trị</h3><p class="mut">Chỉ thủ quỹ cần đăng nhập. Cả đội xem không cần mật khẩu.</p><input type="text" name="username" autocomplete="username" value="admin" hidden>`+F('fPw','Mật khẩu admin','','type="password" autocomplete="current-password" required').replace('autocomplete="off" ','')+`<div class="row"><button class="go">Vào quản trị</button>${X}</div>`,
- setup:()=>`<h3 id="dh">Mở sổ quỹ</h3>`+F('fTeam','Tên đội','','maxlength="60" required')+F('fFee','Mức quỹ mỗi người mỗi tháng (đ)','',money+' required')+due('')+bank('')+`<label for="fFrom">Tính quỹ từ tháng</label><select id="fFrom">${[...Array(25)].map((_,i)=>shift(now(),i-12)).map(m=>`<option value="${m}" ${m===M?'selected':''}>${mlab(m)}</option>`).join('')}</select><label for="fNames">Danh sách tên <span class="hint">(mỗi dòng một người)</span></label><textarea id="fNames"></textarea><div class="row"><button class="go">Vào sân</button>${X}</div>`,
+ setup:()=>`<h3 id="dh">Mở sổ quỹ</h3>`+F('fTeam','Tên đội','','maxlength="60" required')+F('fFee','Mức quỹ mỗi người mỗi tháng (đ)','',money+' required')+due('')+bank('')+`<label for="fFrom">Tính quỹ từ tháng</label><select id="fFrom">${[...Array(25)].map((_,i)=>shift(now(),i-12)).map(m=>`<option value="${m}" ${m===M?'selected':''}>${mlab(m)}</option>`).join('')}</select><label for="fNames">Danh sách nam <span class="hint">(mỗi dòng một người)</span></label><textarea id="fNames"></textarea><label for="fNamesF">Danh sách nữ <span class="hint">(mỗi dòng một người)</span></label><textarea id="fNamesF"></textarea><div class="row"><button class="go">Vào sân</button>${X}</div>`,
  cfg:()=>`<h3 id="dh">Cài đặt quỹ</h3>`+F('fTeam','Tên đội',cfg.team,'maxlength="60" required')+F('fFee',`Mức quỹ từ ${mlab(M).toLowerCase()} trở đi (đ)`,grp(fee(M)),money+' required')+due(cfg.due||'')+bank(cfg.bank)+`<p class="hint" style="margin-top:12px">Đổi mức quỹ không ảnh hưởng các tháng trước đó.</p><div class="row"><button class="go">Lưu</button>${X}</div>`,
  pay:a=>{const u=U(a.u),p=pay[pid(a.m,a.u)];return`<h3 id="dh">${esc(u.name)}</h3><p class="mut">${mlab(a.m)}, mức quỹ ${vnd(fee(a.m))}</p>`+F('fAmt','Tổng số tiền đã đóng (đ)',grp(p?.amt||fee(a.m)),money)+F('fDay','Ngày đóng',ymd(new Date(p?.at||Date.now())),'type="date" required')+`<label class="ck"><input type="checkbox" id="fFull" ${p?.full?'checked':''}>Tính là đủ dù thấp hơn mức quỹ</label><div class="row"><button class="go">${p?'Lưu thay đổi':'Ghi đã đóng'}</button>${p?'<button type="button" data-clear>Chuyển về chưa đóng</button>':''}<button type="button" data-one="0">Nghỉ riêng tháng này</button>${X}</div>`},
  back:a=>`<h3 id="dh">${esc(U(a.u).name)}</h3><p class="mut">Đang ngoài sân ${mlab(a.m).toLowerCase()}.</p><div class="row"><button type="button" class="go" data-in>Vào sân từ ${mlab(a.m).toLowerCase()} trở đi</button><button type="button" data-one="1">Chỉ chơi tháng này</button>${X}</div>`,
- mem:a=>{const u=U(a.u);a.on??=u.on;a.y??=M.slice(0,4);return`<h3 id="dh">Sửa thành viên</h3><div id="look">${spr(a.look??(u.look||0),1)}</div><div class="row" style="justify-content:center;margin:0"><button type="button" data-look>Đổi ngoại hình</button></div>`+F('fName','Tên',u.name,'maxlength="40" required')+`<label>Tham gia tháng nào</label><div class="yr"><button type="button" data-y="-1" aria-label="Năm trước">‹</button><b>${a.y}</b><button type="button" data-y="1" aria-label="Năm sau">›</button></div><div class="chips">${chips(a)}</div><p class="hint" style="margin:8px 0 0">Bấm từng tháng để bật, tắt. Tháng viền đậm là tháng này.</p><div class="row"><button class="go">Lưu</button><button type="button" data-del>Xoá hẳn khỏi sổ</button>${X}</div>`},
+ mem:a=>{const u=U(a.u);a.on??=u.on;a.y??=M.slice(0,4);return`<h3 id="dh">Sửa thành viên</h3><div id="look">${spr(a.look??(u.look||0),1,a.sex??=u.sex)}</div><div class="row" style="justify-content:center;margin:0"><button type="button" data-look>Đổi ngoại hình</button></div>`+F('fName','Tên',u.name,'maxlength="40" required')+`<label id="sxl">Giới tính</label><div class="sx" role="radiogroup" aria-labelledby="sxl">${[['m','Nam'],['f','Nữ']].map(([v,t])=>`<label><input type="radio" name="esx" id="esx${v}" value="${v}" ${a.sex===v?'checked':''}>${t}</label>`).join('')}</div><label>Tham gia tháng nào</label><div class="yr"><button type="button" data-y="-1" aria-label="Năm trước">‹</button><b>${a.y}</b><button type="button" data-y="1" aria-label="Năm sau">›</button></div><div class="chips">${chips(a)}</div><p class="hint" style="margin:8px 0 0">Bấm từng tháng để bật, tắt. Tháng viền đậm là tháng này.</p><div class="row"><button class="go">Lưu</button><button type="button" data-del>Xoá hẳn khỏi sổ</button>${X}</div>`},
  qr:()=>`<h3 id="dh">Quét để đóng quỹ</h3><img class="full" src="${esc(qr)}" alt="Mã QR chuyển khoản quỹ"><p style="margin:12px 0 0">${esc(cfg?.bank)}</p><div class="row">${X}</div>`,
  copy:a=>`<h3 id="dh">Chép nội dung này</h3><textarea id="fCopy" readonly>${esc(a.t)}</textarea><div class="row">${X}</div>`};
 const chips=a=>[...Array(12)].map((_,i)=>{const m=a.y+'-'+p2(i+1),v=at(a.on,m);return`<button type="button" data-chip="${m}" aria-pressed="${v}" class="${v?'on':''}${m===now()?' cur':''}">Th ${i+1}</button>`}).join('');
@@ -268,15 +293,15 @@ function show(k,a={},vals){if(a.u&&!U(a.u))return;open={...a,k};$('dlg').innerHT
 const close=()=>$('dlg').close();$('dlg').addEventListener('close',()=>{open=null;$('dlg').innerHTML='';draw()});
 const leave=()=>{store.logout?.();ed=false;draw()};
 
-$('dlg').addEventListener('input',e=>{if('money'in e.target.dataset)e.target.value=grp(num(e.target.value))});
+$('dlg').addEventListener('input',e=>{if(e.target.name==='esx'){open.sex=e.target.value;$('look').innerHTML=spr(open.look??(U(open.u).look||0),1,open.sex);return}if('money'in e.target.dataset)e.target.value=grp(num(e.target.value))});
 $('dlg').addEventListener('submit',async e=>{e.preventDefault();const bad=e.target.querySelector(':invalid');if(bad){bad.focus();return toast('Ô này chưa đúng hoặc còn trống.')}
  const o=open,u=U(o.u);
  if(o.k==='login'){lock(true);try{await store.login($('fPw').value);ed=true;close();toast('Chào thủ quỹ!')}catch(x){toast(x.say?x.message:'Chưa kết nối được máy chủ, thử lại nhé.');lock(false);$('fPw')?.select()}}
  if(o.k==='setup'||o.k==='cfg'){const amt=num($('fFee').value);if(!amt){$('fFee').focus();return toast('Mức quỹ đang là 0.')}
-  const l=o.k==='setup'?split($('fNames').value):[],m=o.k==='setup'?$('fFrom').value:M;if(o.k==='setup'&&!l.length){$('fNames').focus();return toast('Thêm ít nhất một người.')}
+  const l=o.k==='setup'?split($('fNames').value):[],lf=o.k==='setup'?split($('fNamesF').value):[],m=o.k==='setup'?$('fFrom').value:M;if(o.k==='setup'&&!l.length&&!lf.length){$('fNames').focus();return toast('Thêm ít nhất một người.')}
   const old=cfg?.fees||[],fees=old.length&&amt===fee(m)?old:[...old.filter(f=>f.from!==m),{from:m,amt}];
-  if(await save([{k:'cfg',id:'main',data:{team:$('fTeam').value.trim(),due:+$('fDue').value||null,bank:$('fBank').value.trim(),fees}},...mk(l,m)],'Đã lưu sổ quỹ'))close()}
- if(o.k==='mem'){const name=$('fName').value.trim();if(!name)return toast('Tên đang trống.');if(await save([mop(u,{name,look:o.look??(u.look||0),on:o.on})],'Đã lưu '+name,[same(u)]))close()}
+  if(await save([{k:'cfg',id:'main',data:{team:$('fTeam').value.trim(),due:+$('fDue').value||null,bank:$('fBank').value.trim(),fees}},...mk(l,m,'m'),...mk(lf,m,'f')],'Đã lưu sổ quỹ'))close()}
+ if(o.k==='mem'){const name=$('fName').value.trim();if(!name)return toast('Tên đang trống.');if(await save([mop(u,{name,look:o.look??(u.look||0),sex:o.sex,on:o.on})],'Đã lưu '+name,[same(u)]))close()}
  if(o.k==='pay'){const amt=num($('fAmt').value),p=pay[pid(o.m,o.u)],full=$('fFull').checked;if(!amt&&!full)return toast('Số tiền đang là 0.');
   const day=$('fDay').value,ch=day!==$('fDay').defaultValue;
   await setPay(o,{amt,full,at:ch?new Date(day+'T12:00').getTime():p?p.at:Date.now(),day:ch||!!p?.day},`${u.name}: đã ghi ${vnd(amt)}`)}
@@ -288,7 +313,7 @@ $('dlg').addEventListener('click',async e=>{const b=e.target.closest('button');i
  if('clear'in d)setPay(o,null,`${u.name}: chưa đóng`);
  if('one'in d)setOn(u,once(u.on,o.m,d.one==='1'),`${u.name}: ${d.one==='1'?'chơi':'nghỉ'} riêng ${mlab(o.m).toLowerCase()}`);
  if('in'in d)setOn(u,from(u.on,o.m,true),`${u.name} đã vào sân từ ${mlab(o.m).toLowerCase()}`);
- if('look'in d){o.look=Math.floor(Math.random()*512);$('look').innerHTML=spr(o.look,1)}
+ if('look'in d){o.look=Math.floor(Math.random()*512);$('look').innerHTML=spr(o.look,1,o.sex)}
  if('chip'in d){o.on=once(o.on,d.chip,!at(o.on,d.chip));b.classList.toggle('on',at(o.on,d.chip));b.ariaPressed=at(o.on,d.chip)}
  if('y'in d){o.y=String(+o.y+ +d.y);b.parentNode.children[1].textContent=o.y;$('dlg').querySelector('.chips').innerHTML=chips(o)}
  if('del'in d){if(!d.sure){d.sure=1;b.textContent='Bấm lần nữa: xoá cả lịch sử đóng';return}
@@ -305,7 +330,7 @@ $('prev').onclick=()=>{M=shift(M,-1);draw()};$('next').onclick=()=>{M=shift(M,1)
 $('login').onclick=()=>ed?leave():show('login');
 $('cfg').onclick=()=>show('cfg');$('qimg').onclick=()=>show('qr');
 $('bank').onclick=()=>copy(cfg.bank,'Đã chép thông tin chuyển khoản');
-$('addf').onsubmit=async e=>{e.preventDefault();const l=split($('newName').value);if(!l.length)return $('newName').focus();const ops=mk(l,M);if(await save(ops,l.length>1?`Đã thêm ${l.length} người`:`${l[0]} đã vào sân`,ops.map(o=>({...o,data:null})))){$('newName').value='';$('newName').focus()}};
+$('addf').onsubmit=async e=>{e.preventDefault();const l=split($('newName').value);if(!l.length)return $('newName').focus();const sx=$('addf').querySelector('[name=nsx]:checked')?.value;if(!sx)return toast('Chọn Nam hoặc Nữ trước nhé.');const ops=mk(l,M,sx);if(await save(ops,l.length>1?`Đã thêm ${l.length} người`:`${l[0]} đã vào sân`,ops.map(o=>({...o,data:null})))){$('newName').value='';$('newName').focus()}};
 $('newName').addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(/\n/.test(t)){e.preventDefault();$('newName').value+=split(t).join(', ')}});
 $('remind').onclick=()=>{const l=mem.filter(u=>act(u,M)&&st(u,M)!=='ok');copy(`🏸 ${cfg.team}: nhắc quỹ ${mlab(M).toLowerCase()}\nCòn ${l.length} người chưa qua lưới:\n`+l.map(u=>`- ${u.name}: ${vnd(left(u,M))}`).join('\n')+(cfg.due?`\nHạn đóng: ${cfg.due}/${+M.slice(5)}`:'')+(cfg.bank?`\nChuyển khoản: ${cfg.bank}`:'')+(API?`\nXem bảng và quét QR: ${location.href.split('#')[0]}`:'')+'\nCảm ơn cả nhà!','Đã chép, dán vào nhóm chat thôi')};
 $('qfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();
