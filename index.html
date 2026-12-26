@@ -115,8 +115,8 @@ th{font-size:14px;color:var(--soft);font-weight:600}th.cur{color:var(--ink)}
 .name button{background:none;padding:4px 0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 td .c{display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;margin:auto;background:none;border-radius:50%}
 .c i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:700 13px/1 "Be Vietnam Pro",sans-serif;border:2px solid var(--line)}
-.c.ok i{background:var(--court);border-color:var(--court);color:#fff}.c.part i{background:var(--sun);border-color:var(--sun);color:var(--dark)}.c.late i{border-color:var(--red);color:var(--red)}.c.off i{border-style:dashed;color:var(--soft)}
-td.owe{font-weight:700;text-align:right;white-space:nowrap}td.owe.y{color:var(--red)}
+.c.ok i{background:var(--court);border-color:var(--court);color:#fff}.c.part i{background:var(--sun);border-color:var(--sun);color:var(--dark)}.c.late i{border-color:var(--soft);color:var(--soft)}.c.off i{border-style:dashed;color:var(--soft)}
+td.owe{font-weight:500;color:var(--soft);text-align:right;white-space:nowrap}td.owe.y{color:var(--ink);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sx{display:flex;gap:0;border:2px solid var(--line);border-radius:12px;padding:0;margin:0;overflow:hidden;width:fit-content}#low .sx label,dialog .sx label{position:relative;display:grid;place-items:center;min-width:58px;min-height:44px;margin:0;padding:0 14px;font-size:16px;font-weight:600;cursor:pointer;color:var(--ink)}
 .sx label:has(:checked){background:var(--court);color:#fff!important}.sx input[type=radio]{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}.sx label:has(:focus-visible){box-shadow:inset 0 0 0 3px var(--sun)}
@@ -131,7 +131,7 @@ tr.gone .name,tr.gone .name button,tr.gone .owe:not(.y){color:light-dark(#8d7f81
 <main id="low" hidden><div class="in two">
 <section><h2>Thứ tự về đích</h2><ol id="race"></ol><p id="norace" class="mut">Chưa ai đóng tháng này. Ghế đầu bảng còn trống.</p></section>
 <section><h2>Thành viên theo tháng</h2><form id="addf" class="ed" hidden><label for="newName">Thêm người, nhiều tên thì cách nhau bằng dấu phẩy</label><div><fieldset class="sx" id="addsx"><legend class="vh">Giới tính</legend><label><input type="radio" name="nsx" value="m" id="nsxM">Nam</label><label><input type="radio" name="nsx" value="f" id="nsxF">Nữ</label></fieldset><input id="newName" autocomplete="off" placeholder="Tên thành viên" maxlength="2000"><button class="go" id="addb">Thêm</button></div></form><div class="scroll"><table id="grid"></table></div>
-<p class="key"><span class="c ok"><i>✓</i>Đã đóng</span><span class="c part"><i>½</i>Đóng một phần</span><span class="c late"><i>!</i>Chưa đóng</span><span class="c off"><i>–</i>Không tham gia</span><span><b class="sw"></b>Tháng này</span></p></section>
+<p class="key"><span class="c ok"><i>✓</i>Đã đóng</span><span class="c part"><i>½</i>Đóng một phần</span><span class="c late"><i>…</i>Chờ đóng</span><span class="c off"><i>–</i>Không tham gia</span><span><b class="sw"></b>Tháng này</span></p></section>
 </div>
 <style>
 #book{margin-top:44px}.bt{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}#low .bt h2{margin:0}.bt div{display:flex;flex-wrap:wrap;gap:8px}
@@ -142,7 +142,7 @@ tr.gone .name,tr.gone .name button,tr.gone .owe:not(.y){color:light-dark(#8d7f81
 #days h3{font-size:18px;font-weight:700;display:flex;justify-content:space-between;gap:10px;padding:10px 0 6px;border-bottom:2px solid var(--ink)}#days h3 span{font-variant-numeric:tabular-nums}
 #days ul{list-style:none;margin:0;padding:0}#days .it{display:flex;gap:10px;align-items:center;width:100%;min-height:52px;padding:4px 0;background:none;border-radius:0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;color:var(--ink)}
 #days .av{width:40px;height:40px;flex:none;border-radius:50%;overflow:hidden;background:var(--court);display:grid;place-items:center;color:#fff;font:800 24px/1 "Baloo 2",sans-serif}#days .av svg{width:44px;height:50px;margin-top:6px}#days .out .av{background:light-dark(#f6ded7,#5a2a33);color:var(--red)}
-#days .tx{flex:1;overflow-wrap:anywhere}#days small{display:block;color:var(--soft);font-size:14px}#days .it b:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}#days .out b:last-child,#days .due{color:var(--red)!important}#days .wait b:last-child{color:var(--soft);font-weight:500}
+#days .tx{flex:1;overflow-wrap:anywhere}#days small{display:block;color:var(--soft);font-size:14px}#days .it b:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}#days .out b:last-child{color:var(--red)!important}#days .wait b:last-child{color:var(--soft);font-weight:500}
 @media(max-width:760px){#sum{grid-template-columns:repeat(2,minmax(0,1fr))}#sum div:nth-child(3){border-left:0}#sum div:nth-child(n+3){border-top:2px solid var(--line)}#sum .end{grid-column:1/-1;border-left:0!important}}
 </style>
 <section id="book" class="in"><div class="bt"><h2 id="bkh">Thu chi</h2><div class="ed" hidden><button class="go" data-new="guest">Khách vãng lai</button><button data-new="out">Khoản chi</button><button data-new="in">Thu khác</button></div></div>
@@ -207,7 +207,7 @@ const pid=(m,u)=>m+'_'+u,amtOf=(u,m)=>pay[pid(m,u.id)]?.amt||0;
 const st=(u,m)=>{const p=pay[pid(m,u.id)];return!p?'no':p.full||p.amt>0&&p.amt>=fee(m)?'ok':p.amt>0?'part':'no'};
 const left=(u,m)=>st(u,m)==='ok'?0:Math.max(0,fee(m)-amtOf(u,m));
 const first=()=>mem.map(since).sort()[0]||now();
-const debt=u=>{let t=0;for(let m=cfg?.start>first()?cfg.start:first();m<=now();m=shift(m,1))if(act(u,m))t+=left(u,m);return t};
+const debt=u=>{let t=0;for(let m=cfg?.start>first()?cfg.start:first();m<=M;m=shift(m,1))if(act(u,m))t+=left(u,m);return t};
 
 function msg(h,p,btn){const e=$('msg');e.hidden=!h;if(h)e.innerHTML=shut+`<div class="big">${h}</div><p>${p||''}</p>`+(btn?`<button class="go" id="setup" style="margin:8px auto 0;background:var(--sun);color:var(--dark)">Mở sổ quỹ</button>`:'')}
 function live(on,t){$('live').className=on?'on':'';$('live').lastElementChild.textContent=t}
@@ -257,7 +257,7 @@ function draw(){
  const n=by.ok.length,t=n+by.no.length;
  $('find').textContent=!t?'Tháng này sân trống':n===t?'Cả đội đã đóng đủ!':`${n}/${t} người đã đóng`;
  let s=`Đã thu ${vnd(sum)} trên ${vnd(need)}.`;
- if(cfg.due&&by.no.length){const[y,o]=M.split('-').map(Number),d=Math.round((new Date(y,o-1,cfg.due)-new Date(new Date().setHours(0,0,0,0)))/864e5);s+=` Hạn ${cfg.due}/${o}, `+(d>0?`còn ${d} ngày.`:d?`đã quá ${-d} ngày.`:'là hôm nay!')}
+ if(cfg.due&&by.no.length){const[y,o]=M.split('-').map(Number),d=Math.round((new Date(y,o-1,cfg.due)-new Date(new Date().setHours(0,0,0,0)))/864e5);s+=d<0?` Hạn ${cfg.due}/${o} qua rồi, anh em tranh thủ nhé.`:` Hạn ${cfg.due}/${o}, `+(d?`còn ${d} ngày.`:'là hôm nay!')}
  $('sub').textContent=s;$('nNo').textContent=by.no.length;$('nOk').textContent=n;
  const same=shown===M,old=new Map();if(same)els.forEach((e,k)=>old.set(k,e.getBoundingClientRect()));
  headcount=t;fit();const nk=nick([...by.no,...by.ok]);
@@ -265,7 +265,7 @@ function draw(){
  const keep=new Set([...by.no,...by.ok,...by.out].map(u=>u.id));els.forEach((e,k)=>{if(!keep.has(k)){e.remove();els.delete(k)}});
  for(const k of['no','ok','out'])by[k].forEach((u,i)=>{let e=els.get(u.id);if(!e){e=document.createElement('button');e.className='pl';e.dataset.u=u.id;els.set(u.id,e)}
   const part=k==='no'&&amtOf(u,M)>0,key=[k,u.name,nk[u.id],u.look,u.sex,part&&left(u,M)].join('|');
-  if(e.dataset.k!==key){e.dataset.k=key;e.className='pl '+k;e.style.setProperty('--d',-((u.look||0)%15)/10+'s');e.innerHTML=spr(u.look||0,k==='ok',u.sex)+`<span title="${esc(u.name)}"><b class="fu">${esc(u.name)}</b><b class="nk">${esc(nk[u.id]||u.name)}</b></span>`+(part?`<small>thiếu ${vnd(left(u,M))}</small>`:'')}
+  if(e.dataset.k!==key){e.dataset.k=key;e.className='pl '+k;e.style.setProperty('--d',-((u.look||0)%15)/10+'s');e.innerHTML=spr(u.look||0,k==='ok',u.sex)+`<span title="${esc(u.name)}"><b class="fu">${esc(u.name)}</b><b class="nk">${esc(nk[u.id]||u.name)}</b></span>`+(part?`<small>còn ${vnd(left(u,M))}</small>`:'')}
   if($(k).children[i]!==e)$(k).insertBefore(e,$(k).children[i]||null)});
  const where={};for(const k in by)by[k].forEach(u=>where[u.id]=k);
  if(same){els.forEach((e,k)=>{const o=old.get(k);if(!o||calm.matches)return;const r=e.getBoundingClientRect(),x=o.x-r.x,y=o.y-r.y;if(!x&&!y)return;const jump=where[k]!==side[k],ok=where[k]==='ok';
@@ -277,9 +277,9 @@ function draw(){
  $('norace').hidden=!!n;
  $('race').innerHTML=by.ok.map((u,i)=>{const p=pay[pid(M,u.id)],d=new Date(p.at);return`<li><span class="n">${i+1}</span><div><b>${esc(u.name)}</b><small>${d.getDate()}/${d.getMonth()+1}${p.day?'':' lúc '+p2(d.getHours())+':'+p2(d.getMinutes())}</small></div><b>${vnd(p.amt)}</b></li>`}).join('');
  const f0=cfg.start>first()?cfg.start:first(),a=f0>shift(M,-4)?f0:shift(M,-4),ms=[0,1,2,3,4,5].map(i=>shift(a,i)),T=ed?'button':'span';
- const W={ok:'đã đóng',part:'đóng một phần',late:'chưa đóng',off:'không tham gia',no:'chưa tới tháng'};
+ const W={ok:'đã đóng',part:'đóng một phần',late:'chờ đóng',off:'không tham gia',no:'chưa tới tháng'};
  const cur=m=>(m===now()?' now':'')+(m===M?' sel':'');
- const h=`<thead><tr><th class="name">Thành viên</th>${ed?'<th></th>':''}<th class="r">Còn thiếu</th>${ms.map(m=>`<th class="${cur(m)}"><button data-go="${m}" aria-label="Xem ${mlab(m).toLowerCase()}">${+m.slice(5)}/${m.slice(2,4)}</button></th>`).join('')}</tr></thead><tbody>`+mem.slice().sort((x,y)=>act(y,M)-act(x,M)).map(u=>{const d=debt(u),on=act(u,M);return`<tr class="${on?'':'gone'}"><td class="name">${ed?`<button data-e="${esc(u.id)}">${esc(u.name)}</button>`:esc(u.name)}</td>`+(ed?`<td><button class="tog ${on?'':'in'}" data-t="${esc(u.id)}" aria-label="${on?'Cho rời đội':'Cho vào lại'}: ${esc(u.name)}, từ ${mlab(M).toLowerCase()}">${on?'Xoá':'Vào lại'}</button></td>`:'')+`<td class="owe ${d?'y':''}">${vnd(d)}</td>`+ms.map(m=>{if(!act(u,m)&&since(u)>m&&!ed)return`<td class="${cur(m)}"></td>`;let s=st(u,m);if(!act(u,m))s=s==='ok'||s==='part'?s:'off';else if(s==='no'&&m<=now())s='late';return`<td class="${cur(m)}${act(u,m)?'':' out'}"><${T} class="c ${s}" data-u="${esc(u.id)}" data-m="${m}" ${ed?'':'role="img"'} aria-label="${esc(u.name)}, ${mlab(m)}: ${W[s]}"><i>${{ok:'✓',part:'½',late:'!',off:'–',no:''}[s]}</i></${T}></td>`}).join('')+'</tr>'}).join('')+'</tbody>';
+ const h=`<thead><tr><th class="name">Thành viên</th>${ed?'<th></th>':''}<th class="r">Cần đóng</th>${ms.map(m=>`<th class="${cur(m)}"><button data-go="${m}" aria-label="Xem ${mlab(m).toLowerCase()}">${+m.slice(5)}/${m.slice(2,4)}</button></th>`).join('')}</tr></thead><tbody>`+mem.slice().sort((x,y)=>act(y,M)-act(x,M)).map(u=>{const d=debt(u),on=act(u,M);return`<tr class="${on?'':'gone'}"><td class="name">${ed?`<button data-e="${esc(u.id)}">${esc(u.name)}</button>`:esc(u.name)}</td>`+(ed?`<td><button class="tog ${on?'':'in'}" data-t="${esc(u.id)}" aria-label="${on?'Cho rời đội':'Cho vào lại'}: ${esc(u.name)}, từ ${mlab(M).toLowerCase()}">${on?'Xoá':'Vào lại'}</button></td>`:'')+`<td class="owe ${d?'y':''}">${d?vnd(d):on?'Đủ rồi':''}</td>`+ms.map(m=>{if(!act(u,m)&&since(u)>m&&!ed)return`<td class="${cur(m)}"></td>`;let s=st(u,m);if(!act(u,m))s=s==='ok'||s==='part'?s:'off';else if(s==='no'&&m<=now())s='late';return`<td class="${cur(m)}${act(u,m)?'':' out'}"><${T} class="c ${s}" data-u="${esc(u.id)}" data-m="${m}" ${ed?'':'role="img"'} aria-label="${esc(u.name)}, ${mlab(m)}: ${W[s]}"><i>${{ok:'✓',part:'½',late:'…',off:'–',no:''}[s]}</i></${T}></td>`}).join('')+'</tr>'}).join('')+'</tbody>';
  const g=$('grid');if(g._h!==h){const f=g.contains(document.activeElement)?{...document.activeElement.dataset}:null;g.innerHTML=g._h=h;if(f)[...g.querySelectorAll('button')].find(b=>['u','m','e','t','go'].every(k=>b.dataset[k]===f[k]))?.focus()}
  book();
 }
@@ -297,10 +297,10 @@ function book(){
  $('sum').innerHTML=[['Dư đầu tháng',sg(open0)],['Quỹ tháng đã thu',vnd(due)],[ot?'Vãng lai và thu khác':'Khách vãng lai',vnd(gs+ot)],['Đã chi',sg(-out)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')+`<div class="end ${end<0?'neg':''}"><dt>Quỹ còn lại</dt><dd>${sg(end)}</dd></div>`;
  const T=ed?'button':'div',ds=Object.keys(days).sort().reverse(),W=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
  const h=ds.map(d=>{const[y,m,o]=d.split('-').map(Number),l=days[d].sort((a,b)=>(a.t==='out')-(b.t==='out')||a.at-b.at),n=l.reduce((t,e)=>t+cash(e),0),g=l.filter(e=>e.t==='guest').length;
-  return`<section><h3>${W[new Date(y,m-1,o).getDay()]} ${o}/${m}${g?`, ${g} khách`:''}<span>${n>0?'+':''}${sg(n)}</span></h3><ul>`+l.map(e=>{const w=e.t==='guest'&&!e.paid;return`<li><${T} class="it ${e.t} ${w?'wait':''}" ${ed?`data-l="${esc(e.id)}"`:''}><span class="av">${e.t==='guest'?spr(e.look||0,e.paid,e.sex):e.t==='out'?'−':'+'}</span><span class="tx"><b>${esc(e.name)}</b><small class="${w?'due':''}">${w?'Vãng lai, chưa trả tiền':LT[e.t]}</small></span><b>${e.t==='out'?'−':w?'':'+'}${vnd(e.amt)}</b></${T}></li>`}).join('')+'</ul></section>'}).join('');
+  return`<section><h3>${W[new Date(y,m-1,o).getDay()]} ${o}/${m}${g?`, ${g} khách`:''}<span>${n>0?'+':''}${sg(n)}</span></h3><ul>`+l.map(e=>{const w=e.t==='guest'&&!e.paid;return`<li><${T} class="it ${e.t} ${w?'wait':''}" ${ed?`data-l="${esc(e.id)}"`:''}><span class="av">${e.t==='guest'?spr(e.look||0,e.paid,e.sex):e.t==='out'?'−':'+'}</span><span class="tx"><b>${esc(e.name)}</b><small class="${w?'due':''}">${w?'Vãng lai, chờ gửi tiền':LT[e.t]}</small></span><b>${e.t==='out'?'−':w?'':'+'}${vnd(e.amt)}</b></${T}></li>`}).join('')+'</ul></section>'}).join('');
  if($('days')._h!==h)$('days').innerHTML=$('days')._h=h;
  $('noday').hidden=!!ds.length;$('noday').textContent=ed?'Chưa có khách vãng lai hay khoản chi nào. Quỹ cũ còn dư thì ghi vào "Thu khác".':'Tháng này chưa có khách vãng lai hay khoản chi nào.';
- if(wait)$('sum').children[2].firstChild.insertAdjacentHTML('beforeend',` <span style="color:var(--red)">(còn ${vnd(wait)} chưa trả)</span>`);
+ if(wait)$('sum').children[2].firstChild.insertAdjacentHTML('beforeend',` <span>(chờ thêm ${vnd(wait)})</span>`);
 }
 function toast(t,undo){clearTimeout(tt);const e=$('toast');e.textContent=t;e.hidden=false;e.style.paddingRight=undo?'':'18px';if(undo){const b=document.createElement('button');b.className='go';b.textContent='Hoàn tác';b.onclick=()=>{e.hidden=true;undo()};e.append(b)}tt=setTimeout(()=>e.hidden=true,undo?7000:3500)}
 const lock=v=>$('dlg').querySelectorAll('button').forEach(b=>b.disabled=v);
@@ -322,7 +322,7 @@ const msel=(id,v)=>`<select id="${id}">${[...new Set([v,...[...Array(25)].map((_
 const V={
  login:()=>`<h3 id="dh">Đăng nhập quản trị</h3><p class="mut">Chỉ thủ quỹ cần đăng nhập. Cả đội xem không cần mật khẩu.</p><input type="text" name="username" autocomplete="username" value="admin" hidden>`+F('fPw','Mật khẩu admin','','type="password" autocomplete="current-password" required').replace('autocomplete="off" ','')+`<div class="row"><button class="go">Vào quản trị</button>${X}</div>`,
  setup:()=>`<h3 id="dh">Mở sổ quỹ</h3>`+F('fTeam','Tên đội','','maxlength="60" required')+F('fFee','Mức quỹ mỗi người mỗi tháng (đ)','',money+' required')+due('')+bank('')+`<label for="fFrom">Sổ bắt đầu từ tháng</label>${msel('fFrom',M)}<label for="fNames">Danh sách nam <span class="hint">(mỗi dòng một người)</span></label><textarea id="fNames"></textarea><label for="fNamesF">Danh sách nữ <span class="hint">(mỗi dòng một người)</span></label><textarea id="fNamesF"></textarea><div class="row"><button class="go">Vào sân</button>${X}</div>`,
- cfg:()=>`<h3 id="dh">Cài đặt quỹ</h3>`+F('fTeam','Tên đội',cfg.team,'maxlength="60" required')+F('fFee',`Mức quỹ từ ${mlab(M).toLowerCase()} trở đi (đ)`,grp(fee(M)),money+' required')+`<label for="fStart">Sổ bắt đầu từ tháng</label>${msel('fStart',cfg.start||first())}<div class="g2"><div>${F('fGm','Vãng lai nam, mỗi buổi (đ)',grp(cfg.guestM),money)}</div><div>${F('fGf','Vãng lai nữ, mỗi buổi (đ)',grp(cfg.guestF),money)}</div></div>`+due(cfg.due||'')+bank(cfg.bank)+`<p class="hint" style="margin-top:12px">Đổi mức quỹ không ảnh hưởng các tháng trước đó. Các tháng trước tháng bắt đầu sẽ được ẩn và không tính nợ.</p><div class="row"><button class="go">Lưu</button>${X}</div>`,
+ cfg:()=>`<h3 id="dh">Cài đặt quỹ</h3>`+F('fTeam','Tên đội',cfg.team,'maxlength="60" required')+F('fFee',`Mức quỹ từ ${mlab(M).toLowerCase()} trở đi (đ)`,grp(fee(M)),money+' required')+`<label for="fStart">Sổ bắt đầu từ tháng</label>${msel('fStart',cfg.start||first())}<div class="g2"><div>${F('fGm','Vãng lai nam, mỗi buổi (đ)',grp(cfg.guestM),money)}</div><div>${F('fGf','Vãng lai nữ, mỗi buổi (đ)',grp(cfg.guestF),money)}</div></div>`+due(cfg.due||'')+bank(cfg.bank)+`<p class="hint" style="margin-top:12px">Đổi mức quỹ không ảnh hưởng các tháng trước đó. Các tháng trước tháng bắt đầu sẽ được ẩn và không tính tiền.</p><div class="row"><button class="go">Lưu</button>${X}</div>`,
  pay:a=>{const u=U(a.u),p=pay[pid(a.m,a.u)];return`<h3 id="dh">${esc(u.name)}</h3><p class="mut">${mlab(a.m)}, mức quỹ ${vnd(fee(a.m))}</p>`+F('fAmt','Tổng số tiền đã đóng (đ)',grp(p?.amt||fee(a.m)),money)+F('fDay','Ngày đóng',ymd(new Date(p?.at||Date.now())),'type="date" required')+`<label class="ck"><input type="checkbox" id="fFull" ${p?.full?'checked':''}>Tính là đủ dù thấp hơn mức quỹ</label><div class="row"><button class="go">${p?'Lưu thay đổi':'Ghi đã đóng'}</button>${p?'<button type="button" data-clear>Chuyển về chưa đóng</button>':''}<button type="button" data-one="0">Nghỉ riêng tháng này</button>${X}</div>`},
  back:a=>`<h3 id="dh">${esc(U(a.u).name)}</h3><p class="mut">Đang ngoài sân ${mlab(a.m).toLowerCase()}.</p><div class="row"><button type="button" class="go" data-in>Vào sân từ ${mlab(a.m).toLowerCase()} trở đi</button><button type="button" data-one="1">Chỉ chơi tháng này</button>${X}</div>`,
  mem:a=>{const u=U(a.u);a.on??=u.on;a.y??=M.slice(0,4);return`<h3 id="dh">Sửa thành viên</h3><div id="look">${spr(a.look??(u.look||0),1,a.sex??=u.sex)}</div><div class="row" style="justify-content:center;margin:0"><button type="button" data-look>Đổi ngoại hình</button></div>`+F('fName','Tên',u.name,'maxlength="40" required')+`<label id="sxl">Giới tính</label><div class="sx" role="radiogroup" aria-labelledby="sxl">${[['m','Nam'],['f','Nữ']].map(([v,t])=>`<label><input type="radio" name="esx" id="esx${v}" value="${v}" ${a.sex===v?'checked':''}>${t}</label>`).join('')}</div><label>Tham gia tháng nào</label><div class="yr"><button type="button" data-y="-1" aria-label="Năm trước">‹</button><b>${a.y}</b><button type="button" data-y="1" aria-label="Năm sau">›</button></div><div class="chips">${chips(a)}</div><p class="hint" style="margin:8px 0 0">Bấm từng tháng để bật, tắt. Tháng viền đậm là tháng này.</p><div class="row"><button class="go">Lưu</button><button type="button" data-del>Xoá hẳn khỏi sổ</button>${X}</div>`},
@@ -392,7 +392,7 @@ async function poster(withQr){
    const fs=z<112?22:25,mxw=cell-6;x.font=`600 ${fs}px `+B;let ls=[z<112&&x.measureText(u.name).width>mxw-16?nk[u.id]:u.name];
    if(z>=112&&x.measureText(ls[0]).width>mxw-20){const q=u.name.split(' ');let k=1;while(k<q.length-1&&x.measureText(q.slice(0,k+1).join(' ')).width<=mxw-20)k++;ls=q.length>1?[q.slice(0,k).join(' '),q.slice(k).join(' ')]:ls}
    const lw=Math.min(mxw,Math.max(...ls.map(q=>x.measureText(q).width))+20),ly=y+h-10;box(mx-lw/2,ly,lw,ls.length*(fs+4)+10,11,good?'#ffe14d':'#fff');ls.forEach((q,j)=>txt(q,mx,ly+fs+2+j*(fs+4),`600 ${fs}px `+B,D,'center',mxw-12));
-   if(!good&&amtOf(u,M))txt('thiếu '+vnd(left(u,M)),mx,ly+ls.length*(fs+4)+34,'600 20px '+B,'#fff','center',mxw)}};
+   if(!good&&amtOf(u,M))txt('còn '+vnd(left(u,M)),mx,ly+ls.length*(fs+4)+34,'600 20px '+B,'#fff','center',mxw)}};
  await side(no,cx+26,'Chưa đóng');await side(ok,cx+w/2+30,'Đã đóng');
  const url=location.host+location.pathname.replace(/index\.html$/,'');
  if(im){const y=top+ch+34;box(36,y,1008,432,22,'#fff');const k=Math.min(408/im.height,470/im.width),iw=im.width*k,ih=im.height*k;x.imageSmoothingQuality='high';x.drawImage(im,50,y+216-ih/2,iw,ih);const tx=50+Math.max(iw,200)+34,mx=1020-tx;
@@ -429,7 +429,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#no button,#ok b
  if(d.e)return show('mem',{u:d.e});
  if(d.t){const u=U(d.t),on=act(u,M);return setOn(u,from(u.on,M,!on),`${u.name} ${on?'rời đội':'vào lại'} từ ${mlab(M).toLowerCase()}`)}
  const u=U(d.u),m=d.m||M;if(ed)return show(act(u,m)?'pay':'back',{u:u.id,m});
- toast(!act(u,m)?`${u.name} không tham gia tháng này`:st(u,m)==='ok'?`${u.name} đã đóng ${vnd(amtOf(u,m))}`:`${u.name} còn thiếu ${vnd(left(u,m))}`)});
+ toast(!act(u,m)?`${u.name} không tham gia tháng này`:st(u,m)==='ok'?`${u.name} đã đóng ${vnd(amtOf(u,m))}`:`${u.name} cần đóng thêm ${vnd(left(u,m))}`)});
 $('msg').addEventListener('click',e=>e.target.id==='setup'&&show('setup'));
 $('prev').onclick=()=>{M=shift(M,-1);draw()};$('next').onclick=()=>{M=shift(M,1);draw()};$('today').onclick=()=>{M=now();draw()};
 $('login').onclick=()=>ed?leave():show('login');
